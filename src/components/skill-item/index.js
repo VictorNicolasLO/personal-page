@@ -9,14 +9,18 @@ const Item = styled.figure`
   width: 100%;
 `;
 
+// A real <img> (not a CSS background) so the browser can lazy-load it: tiles far below the fold
+// are only fetched when you scroll near them, and never compete with the hero photo.
 const Tile = styled.div`
   aspect-ratio: 1;
   width: 100%;
   background: ${({ theme }) => theme.color.white};
-  background-image: url("${({ $src }) => $src}");
-  background-size: ${({ $fit }) => $fit || "cover"};
-  background-position: center;
-  background-repeat: no-repeat;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: ${({ $fit }) => ($fit === "contain" ? "contain" : "cover")};
+  }
 `;
 
 // The name is always visible (no hover needed), so touch and keyboard users get it too.
@@ -31,7 +35,9 @@ const Name = styled.figcaption`
 function SkillItem({ src, title, backgroundSize }) {
   return (
     <Item>
-      <Tile $src={src} $fit={backgroundSize} aria-hidden="true" />
+      <Tile $fit={backgroundSize} aria-hidden="true">
+        <img src={src} alt="" width="160" height="160" loading="lazy" decoding="async" />
+      </Tile>
       <Name>{title}</Name>
     </Item>
   );

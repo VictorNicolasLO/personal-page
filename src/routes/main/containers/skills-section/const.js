@@ -1,20 +1,20 @@
-import L1 from "../../../../assets/images/l1.jpg";
-import L2 from "../../../../assets/images/l2.png";
-import L3 from "../../../../assets/images/l3.png";
-import L4 from "../../../../assets/images/l4.jpg";
-import L5 from "../../../../assets/images/l5.png";
+import L1 from "../../../../assets/skills/l1.webp";
+import L2 from "../../../../assets/skills/l2.webp";
+import L3 from "../../../../assets/skills/l3.webp";
+import L4 from "../../../../assets/skills/l4.webp";
+import L5 from "../../../../assets/skills/l5.webp";
 
-import F1 from "../../../../assets/images/f1.png";
-import F2 from "../../../../assets/images/f2.png";
-import F3 from "../../../../assets/images/f3.png";
-import F4 from "../../../../assets/images/f4.png";
-import F5 from "../../../../assets/images/f5.png";
-import F6 from "../../../../assets/images/f6.png";
+import F1 from "../../../../assets/skills/f1.webp";
+import F2 from "../../../../assets/skills/f2.webp";
+import F3 from "../../../../assets/skills/f3.webp";
+import F4 from "../../../../assets/skills/f4.webp";
+import F5 from "../../../../assets/skills/f5.webp";
+import F6 from "../../../../assets/skills/f6.webp";
 
-import D1 from "../../../../assets/images/d1.png";
-import D2 from "../../../../assets/images/d2.png";
-import D3 from "../../../../assets/images/d3.png";
-import D4 from "../../../../assets/images/d4.png";
+import D1 from "../../../../assets/skills/d1.webp";
+import D2 from "../../../../assets/skills/d2.webp";
+import D3 from "../../../../assets/skills/d3.webp";
+import D4 from "../../../../assets/skills/d4.webp";
 
 import Claude from "../../../../assets/images/ai/claude.svg";
 import Cursor from "../../../../assets/images/ai/cursor.svg";

@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import styled from "styled-components";
+import { hasShell } from "../../utils/shell";
 import useIsIntersectingByObserver from "../../hooks/use-is-intersecting-by-observer";
 
 // The only entrance animation on the page: fade in while moving up 24px, one easing, one duration.
@@ -16,10 +17,11 @@ const OBSERVER_OPTIONS = { threshold: 0.15, rootMargin: "0px 0px -5% 0px" };
 const HOOK_OPTIONS = { keepTrue: true };
 
 // `delay` (seconds) staggers siblings. Works with styled(Reveal) and `as`.
-function Reveal({ delay = 0, ...rest }) {
+// `instant` shows the content at once (used by the hero when the static first screen is already up).
+function Reveal({ delay = 0, instant = false, ...rest }) {
   const [element, setElement] = useState(null);
   const shown = useIsIntersectingByObserver(element, OBSERVER_OPTIONS, HOOK_OPTIONS);
-  return <Root {...rest} ref={setElement} $shown={shown} $delay={delay} />;
+  return <Root {...rest} ref={setElement} $shown={shown || (instant && hasShell)} $delay={delay} />;
 }
 
 export default Reveal;

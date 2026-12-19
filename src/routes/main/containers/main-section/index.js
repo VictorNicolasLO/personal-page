@@ -1,10 +1,12 @@
 import React from "react";
-import styled, { keyframes } from "styled-components";
+import styled, { css, keyframes } from "styled-components";
 import { Section, Container, Stack, Cluster } from "../../../../components/layout";
 import Typography from "../../../../components/typography";
 import SocialediaButton from "../../../../components/social-media-button";
 import Button from "../../../../components/button";
 import Reveal from "../../../../components/reveal";
+import { hasShell } from "../../../../utils/shell";
+import placeholders from "../../../../assets/hero/placeholders.json";
 import { profile } from "../../../../content/profile";
 import linkedinLogo from "../../../../assets/images/linkedin-logo.png";
 import githubLogo from "../../../../assets/images/github-logo.png";
@@ -36,10 +38,26 @@ const showLine = keyframes`
 
 // The photo stays put while the page scrolls over it (the original "fixed" look). A fixed <img>
 // inside a clipped box does this without background-attachment, which jumps on mobile browsers.
+// A tiny blurred copy of the photo is the background until the real one has loaded, then the
+// photo fades in over it (no sudden pop-in).
+const fadeIn = css`
+  opacity: 0;
+  transition: opacity 0.6s ease;
+
+  &[data-loaded] {
+    opacity: 1;
+  }
+`;
+
+const markLoaded = (el) => {
+  if (el && el.complete && el.naturalWidth) el.dataset.loaded = "";
+};
+
 const Backdrop = styled.picture`
   position: absolute;
   inset: 0;
   clip-path: inset(0);
+  background: url("${placeholders.landscape}") center / cover;
 
   img {
     position: fixed;
@@ -47,6 +65,7 @@ const Backdrop = styled.picture`
     width: 100%;
     height: 100%;
     object-fit: cover;
+    ${fadeIn}
   }
 `;
 
@@ -65,12 +84,14 @@ const Portrait = styled.picture`
   height: 12.5rem;
   overflow: hidden;
   border-radius: 50%;
+  background: url("${placeholders.portrait}") center / cover;
 
   img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     filter: grayscale(10%);
+    ${fadeIn}
   }
 `;
 
@@ -96,9 +117,13 @@ const Line = styled.div`
   max-width: 37.5rem;
   height: 2px;
   background: ${({ theme }) => theme.color.white};
-  opacity: 0;
   transform-origin: center;
-  animation: ${showLine} 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.7s forwards;
+  ${hasShell
+    ? ""
+    : css`
+        opacity: 0;
+        animation: ${showLine} 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.7s forwards;
+      `}
 `;
 
 // Extra room at the bottom so the scroll cue never touches the content or the next band's edge.
@@ -139,13 +164,16 @@ function MainSection() {
           width="1600"
           height="1027"
           decoding="async"
+          fetchPriority="high"
+          ref={markLoaded}
+          onLoad={(e) => (e.currentTarget.dataset.loaded = "")}
         />
       </Backdrop>
       <Scrim />
       <Content $size="narrow">
         <Stack $align="center" $gap={7} $fill>
           <Stack $align="center" $gap={5} $fill>
-            <Reveal delay={0}>
+            <Reveal instant delay={0}>
               <Portrait>
                 <source type="image/avif" srcSet={`${me288avif} 288w, ${me576avif} 576w`} sizes="200px" />
                 <source type="image/webp" srcSet={`${me288webp} 288w, ${me576webp} 576w`} sizes="200px" />
@@ -156,23 +184,25 @@ function MainSection() {
                   alt={`Portrait of ${profile.name}`}
                   width="288"
                   height="288"
+                  ref={markLoaded}
+                  onLoad={(e) => (e.currentTarget.dataset.loaded = "")}
                 />
               </Portrait>
             </Reveal>
 
             <Stack $align="center" $gap={3} $fill>
-              <Reveal delay={STEP}>
+              <Reveal instant delay={STEP}>
                 <Typography variant="h1" color="onDark">
                   {profile.name}
                 </Typography>
               </Reveal>
               <Line />
-              <Reveal delay={STEP * 2}>
+              <Reveal instant delay={STEP * 2}>
                 <Typography variant="h3" color="onDark" as="p">
                   {profile.role}
                 </Typography>
               </Reveal>
-              <Reveal delay={STEP * 2.5}>
+              <Reveal instant delay={STEP * 2.5}>
                 <Tagline>
                   {profile.tagline.map((item) => (
                     <li key={item}>{item}</li>
@@ -181,7 +211,7 @@ function MainSection() {
               </Reveal>
             </Stack>
 
-            <Reveal delay={STEP * 3}>
+            <Reveal instant delay={STEP * 3}>
               <Cluster $gap={5}>
                 <SocialediaButton href={profile.links.github} src={githubLogo} label="GitHub profile" />
                 <SocialediaButton href={profile.links.linkedin} src={linkedinLogo} label="LinkedIn profile" />
@@ -189,7 +219,7 @@ function MainSection() {
             </Reveal>
           </Stack>
 
-          <Reveal delay={STEP * 4}>
+          <Reveal instant delay={STEP * 4}>
             <Button as="a" href="#contact" label="Let's talk!" size="large" color="primary" />
           </Reveal>
         </Stack>
