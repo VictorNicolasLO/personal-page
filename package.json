@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "dependencies": {
-    "axios": "^1.8.3",
-    "firebase": "^11.4.0",
+    "axios": "^1.22.0",
+    "firebase": "^13.5.1",
     "history": "^4.10.1",
     "provider-maker": "^1.0.0",
     "react": "^16.12.0",
@@ -15,7 +15,7 @@
     "react-router-dom": "^5.1.2",
     "react-scripts": "^5.0.1",
     "react-scroll": "^1.7.14",
-    "react-spinners": "^0.6.1",
+    "react-spinners": "^0.17.1",
     "styled-components": "^4.4.1"
   },
   "scripts": {
