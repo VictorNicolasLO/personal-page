@@ -3,7 +3,6 @@ import "./App.css";
 import { ThemeProvider } from "./providers/theme.provider";
 import { BrowserRouter } from "react-router-dom";
 import MainRouter from "./router";
-import { AppStatusProvider } from "./providers/app-status.provider";
 import { FirestoreProvider } from "./providers/firestore-provider";
 function App() {
   const themeProps = {
@@ -14,7 +13,6 @@ function App() {
   };
 
   return (
-    <AppStatusProvider>
       <FirestoreProvider>
         <ThemeProvider {...themeProps}>
           <BrowserRouter>
@@ -22,7 +20,6 @@ function App() {
           </BrowserRouter>
         </ThemeProvider>
       </FirestoreProvider>
-    </AppStatusProvider>
   );
 }
 
