@@ -1,27 +1,36 @@
-import { useState } from "react";
-import { useFirestore } from "../../../providers/firestore-provider";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { saveContactMessage } from "../../../firebase";
 
 export function useContacts() {
   const [loading, setLoading] = useState(false);
   const [emailSent, setEmailSent] = useState(false);
-  const firestore = useFirestore();
-  async function sendMessage(contactName, contactEmail, contactMessage) {
+  const [error, setError] = useState(null);
+  const mounted = useRef(true);
+
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
+
+  // Resolves true when the message was stored, so callers only clear the form on success.
+  const sendMessage = useCallback(async (name, email, message) => {
     setLoading(true);
-    console.log(contactName);
-    await firestore.collection("emails").add({
-      name: contactName,
-      email: contactEmail,
-      message: contactMessage,
-    });
+    setError(null);
+    try {
+      await saveContactMessage({ name, email, message });
+      if (mounted.current) setEmailSent(true);
+      return true;
+    } catch (e) {
+      if (mounted.current) {
+        setError("Something went wrong and your message was not sent. Please try again.");
+      }
+      return false;
+    } finally {
+      if (mounted.current) setLoading(false);
+    }
+  }, []);
 
-    setLoading(false);
-    setEmailSent(true);
-  }
-
-  return {
-    sendMessage,
-    loading,
-    emailSent,
-    setEmailSent,
-  };
+  return { sendMessage, loading, emailSent, setEmailSent, error, setError };
 }

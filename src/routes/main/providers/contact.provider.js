@@ -5,6 +5,8 @@ const contactContext = createContext({
   loading: false,
   emailSent: false,
   setEmailSent: () => {},
+  error: null,
+  setError: () => {},
 });
 
 function ContactsProvider({ children }) {

@@ -5,7 +5,7 @@ import { useContactsProvider } from '../../../providers/contact.provider';
 const textValidator = (text) => text.trim() !== '';
 
 function ValidateEmail(mail) {
-  if (/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/.test(mail)) {
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) {
     return true;
   }
 
@@ -41,10 +41,12 @@ function useContactForm() {
       validateMessageInput(),
     ];
     if (isValidName && isValidEmail && isValidMessage) {
-      await sendMessage(nameText, emailText, messageText);
-      clearName();
-      clearEmail();
-      clearMessage();
+      const sent = await sendMessage(nameText, emailText, messageText);
+      if (sent) {
+        clearName();
+        clearEmail();
+        clearMessage();
+      }
     }
   }
 
