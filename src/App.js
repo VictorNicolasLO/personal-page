@@ -1,12 +1,10 @@
 import React from "react";
 import "./App.css";
 import { ThemeProvider } from "./providers/theme.provider";
-import { Router } from "react-router-dom";
-import * as History from "history";
+import { BrowserRouter } from "react-router-dom";
 import MainRouter from "./router";
 import { AppStatusProvider } from "./providers/app-status.provider";
 import { FirestoreProvider } from "./providers/firestore-provider";
-const history = History.createBrowserHistory();
 function App() {
   const themeProps = {
     color: {
@@ -19,9 +17,9 @@ function App() {
     <AppStatusProvider>
       <FirestoreProvider>
         <ThemeProvider {...themeProps}>
-          <Router history={history}>
+          <BrowserRouter>
             <MainRouter />
-          </Router>
+          </BrowserRouter>
         </ThemeProvider>
       </FirestoreProvider>
     </AppStatusProvider>
