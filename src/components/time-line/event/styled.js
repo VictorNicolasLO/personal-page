@@ -1,9 +1,9 @@
 import styled from "styled-components";
-import { createAnimationScrolleableComponent, EASE_OUT_CIRC } from "../../animation";
+import Reveal from "../../reveal";
 
 // Mobile: date above the card. 40em+: two equal columns separated by a gutter that is centred on
 // the timeline line, so the card and the date are always the same distance from it.
-const Base = styled.div`
+export const EventContainer = styled(Reveal)`
   display: grid;
   grid-template-areas: "date" "info";
   row-gap: ${({ theme }) => theme.space[3]};
@@ -25,22 +25,6 @@ const Base = styled.div`
     }
   }
 `;
-
-export const EventContainer = createAnimationScrolleableComponent({
-  component: Base,
-  easing: EASE_OUT_CIRC,
-  duration: 0.6,
-  keyframes: `
-  from{
-    opacity:0;
-    transform:translateY(50px) scale(.9);
-  }
-  to{
-    opacity:1;
-    transform:translateY(0) scale(1);
-  }
-  `,
-});
 
 export const Info = styled.div`
   grid-area: info;

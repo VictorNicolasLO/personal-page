@@ -16,6 +16,15 @@ import D2 from "../../../../assets/images/d2.png";
 import D3 from "../../../../assets/images/d3.png";
 import D4 from "../../../../assets/images/d4.png";
 
+import Claude from "../../../../assets/images/ai/claude.svg";
+import Cursor from "../../../../assets/images/ai/cursor.svg";
+
+// Simple stand-in marks; swap the two SVGs in assets/images/ai for the official logos if you prefer.
+export const SkillsAI = [
+  { src: Cursor, title: "Cursor" },
+  { src: Claude, title: "Claude" },
+];
+
 export const SkillsBackend = [
   {
     src: L5,

@@ -4,7 +4,7 @@ import { Section, Container, Stack, Cluster } from "../../../../components/layou
 import Typography from "../../../../components/typography";
 import SocialediaButton from "../../../../components/social-media-button";
 import Button from "../../../../components/button";
-import { AnimationBottomToUp } from "../../../../components/animations";
+import Reveal from "../../../../components/reveal";
 import { profile } from "../../../../content/profile";
 import linkedinLogo from "../../../../assets/images/linkedin-logo.png";
 import githubLogo from "../../../../assets/images/github-logo.png";
@@ -26,9 +26,8 @@ const nudge = keyframes`
   to { transform: translateY(0.5rem); }
 `;
 
-const EASE_OUT_CIRC = "cubic-bezier(0,1.02,.5,1)";
-const ANIMATION_TIME = 0.9;
-const DELAY_FACTOR = 0.1;
+// Seconds between hero items as they fade in.
+const STEP = 0.1;
 
 const showLine = keyframes`
   from { opacity: 0; transform: scaleX(0); }
@@ -146,7 +145,7 @@ function MainSection() {
       <Content $size="narrow">
         <Stack $align="center" $gap={7} $fill>
           <Stack $align="center" $gap={5} $fill>
-            <AnimationBottomToUp animationEasing={EASE_OUT_CIRC} time={ANIMATION_TIME} delay={0}>
+            <Reveal delay={0}>
               <Portrait>
                 <source type="image/avif" srcSet={`${me288avif} 288w, ${me576avif} 576w`} sizes="200px" />
                 <source type="image/webp" srcSet={`${me288webp} 288w, ${me576webp} 576w`} sizes="200px" />
@@ -159,40 +158,40 @@ function MainSection() {
                   height="288"
                 />
               </Portrait>
-            </AnimationBottomToUp>
+            </Reveal>
 
             <Stack $align="center" $gap={3} $fill>
-              <AnimationBottomToUp animationEasing={EASE_OUT_CIRC} time={ANIMATION_TIME} delay={DELAY_FACTOR}>
+              <Reveal delay={STEP}>
                 <Typography variant="h1" color="onDark">
                   {profile.name}
                 </Typography>
-              </AnimationBottomToUp>
+              </Reveal>
               <Line />
-              <AnimationBottomToUp animationEasing={EASE_OUT_CIRC} time={ANIMATION_TIME} delay={DELAY_FACTOR * 2}>
+              <Reveal delay={STEP * 2}>
                 <Typography variant="h3" color="onDark" as="p">
                   {profile.role}
                 </Typography>
-              </AnimationBottomToUp>
-              <AnimationBottomToUp animationEasing={EASE_OUT_CIRC} time={ANIMATION_TIME} delay={DELAY_FACTOR * 2.5}>
+              </Reveal>
+              <Reveal delay={STEP * 2.5}>
                 <Tagline>
                   {profile.tagline.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
                 </Tagline>
-              </AnimationBottomToUp>
+              </Reveal>
             </Stack>
 
-            <AnimationBottomToUp animationEasing={EASE_OUT_CIRC} time={ANIMATION_TIME} delay={DELAY_FACTOR * 3}>
+            <Reveal delay={STEP * 3}>
               <Cluster $gap={5}>
                 <SocialediaButton href={profile.links.github} src={githubLogo} label="GitHub profile" />
                 <SocialediaButton href={profile.links.linkedin} src={linkedinLogo} label="LinkedIn profile" />
               </Cluster>
-            </AnimationBottomToUp>
+            </Reveal>
           </Stack>
 
-          <AnimationBottomToUp animationEasing={EASE_OUT_CIRC} time={ANIMATION_TIME} delay={DELAY_FACTOR * 4}>
+          <Reveal delay={STEP * 4}>
             <Button as="a" href="#contact" label="Let's talk!" size="large" color="primary" />
-          </AnimationBottomToUp>
+          </Reveal>
         </Stack>
       </Content>
       <ScrollCue href="#experience" aria-label="Scroll to work experience">

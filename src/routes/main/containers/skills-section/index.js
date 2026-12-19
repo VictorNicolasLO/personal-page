@@ -4,10 +4,11 @@ import { Section, Container, Stack } from "../../../../components/layout";
 import SectionHeading from "../../../../components/section-heading";
 import Typography from "../../../../components/typography";
 import SkillItem from "../../../../components/skill-item";
-import { ShowScrollable } from "../../../../components/animation";
-import { SkillsBackend, SkillsFrontend, SkillsDevops } from "./const";
+import Reveal from "../../../../components/reveal";
+import { SkillsAI, SkillsBackend, SkillsFrontend, SkillsDevops } from "./const";
 
 const groups = [
+  { title: "AI tools", items: SkillsAI },
   { title: "Backend", items: SkillsBackend },
   { title: "Frontend", items: SkillsFrontend },
   { title: "DevOps", items: SkillsDevops },
@@ -41,9 +42,9 @@ function SkillsSection() {
     <Section id="skills" aria-labelledby="skills-title" $tone="dark" $edge>
       <Container>
         <Stack $align="center" $gap={7} $fill>
-          <ShowScrollable>
+          <Reveal>
             <SectionHeading id="skills-title" title="Skills" />
-          </ShowScrollable>
+          </Reveal>
           {groups.map(({ title, items }) => (
             <Group key={title} $align="center" $gap={5} $fill>
               <Typography variant="h3" color="onDark">
