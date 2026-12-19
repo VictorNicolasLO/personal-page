@@ -17,7 +17,10 @@ function TimeLine({ events }) {
   return (
     <TimeLineContainer>
       <VerticalLine aria-hidden="true" />
-      <TopDot aria-hidden="true" />
+      <TopDot aria-hidden="true">
+        <i />
+        <i />
+      </TopDot>
       <BottomDot aria-hidden="true" />
       <EventList id={listId}>
         {shown.map((item) => (

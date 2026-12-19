@@ -6,10 +6,6 @@ const query = () => window.matchMedia("(prefers-color-scheme: dark)");
 const current = () => document.documentElement.dataset.theme || (query().matches ? "dark" : "light");
 
 const Button = styled.button`
-  position: fixed;
-  z-index: 20;
-  top: ${({ theme }) => theme.space[5]};
-  right: ${({ theme }) => theme.space[5]};
   display: flex;
   align-items: center;
   justify-content: center;
