@@ -30,7 +30,7 @@ function ContactSection() {
   const { loading, emailSent, setEmailSent, error } = useContactsProvider();
 
   return (
-    <Section id="contact" aria-labelledby="contact-title" $tone="light">
+    <Section id="contact" aria-labelledby="contact-title" $tone="light" $edge>
       <Container $size="narrow">
         <Stack $align="center" $gap={7} $fill>
           <ShowScrollable>

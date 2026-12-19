@@ -15,8 +15,8 @@ const Toast = styled.div`
   max-width: 25rem;
   margin: auto;
   padding: ${({ theme }) => `${theme.space[3]} ${theme.space[5]}`};
-  background: ${({ theme }) => theme.color.white};
-  color: ${({ theme }) => theme.color.ink};
+  background: ${({ theme }) => theme.color.card};
+  color: ${({ theme }) => theme.color.text};
   border: 1px solid rgba(0, 0, 0, 0.1);
   border-radius: ${({ theme }) => theme.radius.sm};
   box-shadow: ${({ theme }) => theme.shadow.card};

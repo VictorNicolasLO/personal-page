@@ -9,7 +9,7 @@ import { profile } from "../../../../content/profile";
 
 function ExperienceSection() {
   return (
-    <Section id="experience" aria-labelledby="experience-title" $tone="light">
+    <Section id="experience" aria-labelledby="experience-title" $tone="light" $edge>
       <Container>
         <Stack $align="center" $gap={7} $fill>
           <ShowScrollable>

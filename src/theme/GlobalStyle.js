@@ -3,6 +3,32 @@ import { createGlobalStyle } from "styled-components";
 const GlobalStyle = createGlobalStyle`
   *, *::before, *::after { box-sizing: border-box; }
 
+  :root {
+    color-scheme: light dark;
+    --paper: #e6e6e6;
+    --text: #262626;
+    --text-muted: #4e4e4e;
+    --card: #ffffff;
+    --card-text: #2b2b2b;
+    --line: #8d8d8d;
+    --danger: #c62828;
+    --field-border: transparent;
+  }
+
+  /* Follows the system setting. Charcoal bands and the hero photo stay as they are. */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #1b1b1b;
+      --text: #e6e6e6;
+      --text-muted: #bdbdbd;
+      --card: #262626;
+      --card-text: #e6e6e6;
+      --line: #6b6b6b;
+      --danger: #ff8a80;
+      --field-border: #4a4a4a;
+    }
+  }
+
   html {
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;

@@ -16,7 +16,7 @@ const tones = {
   `,
   light: css`
     background: ${({ theme }) => theme.color.paper};
-    color: ${({ theme }) => theme.color.ink};
+    color: ${({ theme }) => theme.color.text};
   `,
 };
 
@@ -30,6 +30,25 @@ export const Section = styled.section`
   justify-content: center;
   padding: ${({ theme }) => theme.layout.sectionSpace} ${({ theme }) => theme.layout.gutter};
   ${({ $tone = "light" }) => tones[$tone]}
+
+  /* $edge: a shallow dome of this section's own colour rises into the previous band. */
+  ${({ $edge, theme }) =>
+    $edge
+      ? css`
+          &::before {
+            content: "";
+            position: absolute;
+            z-index: 1;
+            left: 0;
+            right: 0;
+            top: calc(${theme.space[7]} * -1 + 1px);
+            height: ${theme.space[7]};
+            background: inherit;
+            border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+            pointer-events: none;
+          }
+        `
+      : ""}
 `;
 
 export const Container = styled.div`

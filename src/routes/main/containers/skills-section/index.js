@@ -5,12 +5,12 @@ import SectionHeading from "../../../../components/section-heading";
 import Typography from "../../../../components/typography";
 import SkillItem from "../../../../components/skill-item";
 import { ShowScrollable } from "../../../../components/animation";
-import { SkillsLanguages, SkillsFrameworks, SkillsDevops } from "./const";
+import { SkillsBackend, SkillsFrontend, SkillsDevops } from "./const";
 
 const groups = [
-  { title: "Languages", items: SkillsLanguages },
-  { title: "Frameworks", items: SkillsFrameworks },
-  { title: "Devops", items: SkillsDevops },
+  { title: "Backend", items: SkillsBackend },
+  { title: "Frontend", items: SkillsFrontend },
+  { title: "DevOps", items: SkillsDevops },
 ];
 
 // Every tile has exactly the same size in every group (sized for the widest group, six across),
@@ -38,7 +38,7 @@ const Tiles = styled.div`
 
 function SkillsSection() {
   return (
-    <Section id="skills" aria-labelledby="skills-title" $tone="dark">
+    <Section id="skills" aria-labelledby="skills-title" $tone="dark" $edge>
       <Container>
         <Stack $align="center" $gap={7} $fill>
           <ShowScrollable>

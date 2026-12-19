@@ -23,8 +23,8 @@ const colors = {
     color: ${({ theme }) => theme.color.ink};
   `,
   secondary: css`
-    background: ${({ theme }) => theme.color.ink};
-    color: ${({ theme }) => theme.color.white};
+    background: ${({ theme }) => theme.color.text};
+    color: ${({ theme }) => theme.color.paper};
   `,
 };
 

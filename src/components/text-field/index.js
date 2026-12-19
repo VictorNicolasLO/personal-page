@@ -18,16 +18,17 @@ const Label = styled.label`
 const control = `
   width: 100%;
   padding: 0.75rem 1rem;
-  border: 2px solid transparent;
+  border: 2px solid var(--field-border);
   border-radius: 5px;
-  background: #fff;
+  background: var(--card);
+  color: var(--text);
   font-size: 1.125rem;
   line-height: 1.5;
   -webkit-appearance: none;
   transition: border-color 0.2s, box-shadow 0.2s;
 
-  &:focus { outline: none; border-color: #262626; box-shadow: 0 0 0 3px rgb(38 38 38 / 0.2); }
-  &[aria-invalid="true"] { border-color: #c62828; }
+  &:focus { outline: none; border-color: var(--text); box-shadow: 0 0 0 3px color-mix(in srgb, var(--text) 25%, transparent); }
+  &[aria-invalid="true"] { border-color: var(--danger); }
 `;
 
 const Input = styled.input`${control}`;

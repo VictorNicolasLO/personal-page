@@ -21,6 +21,11 @@ import me576webp from "../../../../assets/hero/profile-576.webp";
 import me288jpg from "../../../../assets/hero/profile-288.jpg";
 import me576jpg from "../../../../assets/hero/profile-576.jpg";
 
+const nudge = keyframes`
+  from { transform: translateY(0); }
+  to { transform: translateY(0.5rem); }
+`;
+
 const EASE_OUT_CIRC = "cubic-bezier(0,1.02,.5,1)";
 const ANIMATION_TIME = 0.9;
 const DELAY_FACTOR = 0.1;
@@ -70,6 +75,22 @@ const Portrait = styled.picture`
   }
 `;
 
+// Reads "A · B · C" on wide screens and wraps cleanly on phones.
+const Tagline = styled.ul`
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: ${({ theme }) => theme.space[1]} ${({ theme }) => theme.space[4]};
+  color: ${({ theme }) => theme.color.onDarkMuted};
+  font-size: ${({ theme }) => theme.step.body};
+  letter-spacing: 0.06em;
+
+  li + li::before {
+    content: "·";
+    margin-right: ${({ theme }) => theme.space[4]};
+  }
+`;
+
 // Same width as the name so the rule frames the title symmetrically.
 const Line = styled.div`
   width: 100%;
@@ -81,9 +102,33 @@ const Line = styled.div`
   animation: ${showLine} 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.7s forwards;
 `;
 
+// Extra room at the bottom so the scroll cue never touches the content or the next band's edge.
+const Hero = styled(Section)`
+  padding-bottom: calc(${({ theme }) => theme.layout.sectionSpace} + ${({ theme }) => theme.space[7]});
+  overflow-x: clip;
+`;
+
+const ScrollCue = styled.a`
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: ${({ theme }) => theme.space[8]};
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-left: -1.375rem;
+  color: ${({ theme }) => theme.color.onDark};
+
+  svg {
+    animation: ${nudge} 1.1s ease-in-out infinite alternate;
+  }
+`;
+
 function MainSection() {
   return (
-    <Section id="top" $tone="dark" style={{ overflow: "hidden" }}>
+    <Hero id="top" $tone="dark">
       <Backdrop>
         <source type="image/avif" srcSet={`${bg800avif} 800w, ${bg1600avif} 1600w`} sizes="100vw" />
         <source type="image/webp" srcSet={`${bg800webp} 800w, ${bg1600webp} 1600w`} sizes="100vw" />
@@ -128,6 +173,13 @@ function MainSection() {
                   {profile.role}
                 </Typography>
               </AnimationBottomToUp>
+              <AnimationBottomToUp animationEasing={EASE_OUT_CIRC} time={ANIMATION_TIME} delay={DELAY_FACTOR * 2.5}>
+                <Tagline>
+                  {profile.tagline.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </Tagline>
+              </AnimationBottomToUp>
             </Stack>
 
             <AnimationBottomToUp animationEasing={EASE_OUT_CIRC} time={ANIMATION_TIME} delay={DELAY_FACTOR * 3}>
@@ -143,7 +195,12 @@ function MainSection() {
           </AnimationBottomToUp>
         </Stack>
       </Content>
-    </Section>
+      <ScrollCue href="#experience" aria-label="Scroll to work experience">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M6 10l8 8 8-8" />
+        </svg>
+      </ScrollCue>
+    </Hero>
   );
 }
 

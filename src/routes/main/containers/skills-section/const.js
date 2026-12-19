@@ -16,7 +16,36 @@ import D2 from "../../../../assets/images/d2.png";
 import D3 from "../../../../assets/images/d3.png";
 import D4 from "../../../../assets/images/d4.png";
 
-export const SkillsLanguages = [
+export const SkillsBackend = [
+  {
+    src: L5,
+    title: "Python",
+  },
+  {
+    src: L4,
+    title: "Java",
+    backgroundSize: "contain",
+  },
+  {
+    src: F1,
+    title: "Moleculer",
+  },
+  {
+    src: F3,
+    title: "NestJS",
+  },
+  {
+    src: F5,
+    title: "ExpresJS",
+    backgroundSize: "contain",
+  },
+  {
+    src: F6,
+    title: "Loopback",
+  },
+];
+
+export const SkillsFrontend = [
   {
     src: L1,
     title: "HTML 5",
@@ -30,41 +59,12 @@ export const SkillsLanguages = [
     title: "Javascript",
   },
   {
-    src: L4,
-    title: "Java",
-    backgroundSize: "contain",
-  },
-  {
-    src: L5,
-    title: "Python",
-  },
-];
-
-export const SkillsFrameworks = [
-  {
-    src: F1,
-    title: "Moleculer",
-  },
-  {
     src: F2,
     title: "Angular",
   },
   {
-    src: F3,
-    title: "NestJS",
-  },
-  {
     src: F4,
     title: "ReactJS",
-  },
-  {
-    src: F5,
-    title: "ExpresJS",
-    backgroundSize: "contain",
-  },
-  {
-    src: F6,
-    title: "Loopback",
   },
 ];
 

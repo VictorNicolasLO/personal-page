@@ -4,11 +4,15 @@
 export const theme = {
   color: {
     ink: "#262626", // dark sections, primary text
-    paper: "#e6e6e6", // light sections
-    white: "#ffffff",
-    textMuted: "#4e4e4e",
-    line: "#8d8d8d",
-    danger: "#c62828",
+    white: "#ffffff", // fixed white (hero button, skill tiles)
+    // The next group switches with the system colour scheme (variables live in GlobalStyle).
+    paper: "var(--paper)", // light sections
+    text: "var(--text)", // primary text on paper
+    card: "var(--card)", // cards, fields, dots
+    cardText: "var(--card-text)",
+    textMuted: "var(--text-muted)",
+    line: "var(--line)",
+    danger: "var(--danger)",
     success: "#1b6e3c",
     onDark: "#ffffff",
     onDarkMuted: "rgba(255, 255, 255, 0.86)",

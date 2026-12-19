@@ -1,4 +1,9 @@
-import styled from "styled-components";
+import styled, { keyframes } from "styled-components";
+
+const pulse = keyframes`
+  from { transform: scale(1); opacity: 0.35; }
+  to { transform: scale(1.7); opacity: 0; }
+`;
 
 const DOT = "3rem";
 
@@ -12,6 +17,18 @@ export const TimeLineContainer = styled.div`
 
   ${({ theme }) => theme.media.sm} {
     padding-block: calc(${DOT} + ${({ theme }) => theme.space[6]});
+  }
+`;
+
+// The button sits on the line with a halo of the page colour, so the line never runs through it.
+export const Toggle = styled.div`
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin-top: ${({ theme }) => theme.space[6]};
+
+  > * {
+    box-shadow: 0 0 0 ${({ theme }) => theme.space[3]} ${({ theme }) => theme.color.paper}, ${({ theme }) => theme.shadow.button};
   }
 `;
 
@@ -57,8 +74,26 @@ const Dot = styled.div`
   }
 `;
 
+// The top dot marks "now": a filled centre and a slow ring (still for reduced motion).
 export const TopDot = styled(Dot)`
   top: 0;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: calc(50% - 0.45rem);
+    border-radius: 50%;
+    background: ${({ theme }) => theme.color.text};
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid ${({ theme }) => theme.color.text};
+    animation: ${pulse} 2.2s ease-out infinite;
+  }
 `;
 
 export const BottomDot = styled(Dot)`
