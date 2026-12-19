@@ -1,8 +1,9 @@
 import styled, { keyframes } from "styled-components";
 
 const pulse = keyframes`
-  from { transform: scale(1); opacity: 0.35; }
-  to { transform: scale(1.7); opacity: 0; }
+  0% { transform: scale(0.3); opacity: 0; }
+  12% { opacity: 0.8; }
+  100% { transform: scale(3.4); opacity: 0; }
 `;
 
 const DOT = "3rem";
@@ -74,7 +75,7 @@ const Dot = styled.div`
   }
 `;
 
-// The top dot marks "now": a filled centre and a slow ring (still for reduced motion).
+// The top dot marks "now": a filled centre and a fast beacon ring that grows from the centre (still for reduced motion).
 export const TopDot = styled(Dot)`
   top: 0;
 
@@ -91,8 +92,8 @@ export const TopDot = styled(Dot)`
     position: absolute;
     inset: 0;
     border-radius: 50%;
-    border: 2px solid ${({ theme }) => theme.color.text};
-    animation: ${pulse} 2.2s ease-out infinite;
+    border: 3px solid ${({ theme }) => theme.color.text};
+    animation: ${pulse} 1.1s linear infinite;
   }
 `;
 
