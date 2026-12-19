@@ -1,40 +1,33 @@
 import styled from "styled-components";
-import { EASE_OUT_CIRC } from "../../../routes/main/containers/experience-section/styled";
-import { deviceMax } from "../../../utils/devices";
-import { createAnimationScrolleableComponent } from "../../animation";
-export const EventContainerBase = styled.div`
-  display: flex;
-  flex-direction: row;
+import { createAnimationScrolleableComponent, EASE_OUT_CIRC } from "../../animation";
+
+// Mobile: date above the card. 40em+: two equal columns separated by a gutter that is centred on
+// the timeline line, so the card and the date are always the same distance from it.
+const Base = styled.div`
+  display: grid;
+  grid-template-areas: "date" "info";
+  row-gap: ${({ theme }) => theme.space[3]};
   align-items: center;
-  justify-content: space-between;
-  margin-top: 20px;
-  & > * {
-    margin: 0 15px;
+
+  ${({ theme }) => theme.media.sm} {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "info date";
+    column-gap: ${({ theme }) => theme.space[8]};
   }
-  &:nth-child(odd) {
-    flex-direction: row-reverse;
-    & > .date-container {
+
+  /* Alternate sides: even events put the card on the right and the date on the left. */
+  ${({ theme }) => theme.media.sm} {
+    &:nth-child(even) {
+      grid-template-areas: "date info";
+    }
+    &:nth-child(even) .date {
       text-align: right;
-    }
-  }
-  @media ${deviceMax.mobileL} {
-    margin-top: 50px;
-    flex-direction: column-reverse;
-    & > .date-container {
-      padding-left: 20px;
-      padding-bottom: 10px;
-    }
-    &:nth-child(odd) {
-      flex-direction: column-reverse;
-      & > .date-container {
-        text-align: left;
-      }
     }
   }
 `;
 
 export const EventContainer = createAnimationScrolleableComponent({
-  component: EventContainerBase,
+  component: Base,
   easing: EASE_OUT_CIRC,
   duration: 0.6,
   keyframes: `
@@ -49,31 +42,38 @@ export const EventContainer = createAnimationScrolleableComponent({
   `,
 });
 
-export const DateContainer = styled.div`
-  letter-spacing: 0;
-  color: black;
-  font-weight: 100;
-  font-size: 18px;
-  max-width: 300px;
-  width: 100%;
+export const Info = styled.div`
+  grid-area: info;
+  display: flex;
+  flex-direction: column;
+  gap: ${({ theme }) => theme.space[3]};
+  min-width: 0;
   text-align: left;
 `;
 
-export const InfoContainer = styled.div`
-  max-width: 300px;
-  color: #2b2b2b;
-  width: 100%;
-  text-align: left;
+// One white card per line; all the same width so the column edges line up.
+export const Highlights = styled.ul`
+  display: flex;
+  flex-direction: column;
+  gap: ${({ theme }) => theme.space[2]};
 
-  & bold {
-    font-weight:800
+  li {
+    padding: ${({ theme }) => theme.space[3]};
+    background: ${({ theme }) => theme.color.white};
+    border-radius: ${({ theme }) => theme.radius.sm};
+    box-shadow: ${({ theme }) => theme.shadow.card};
+    color: #2b2b2b;
+    font-size: ${({ theme }) => theme.step.caption};
+    line-height: 1.5;
   }
 `;
 
-export const TitleContainer = styled.div`
-  color: #4e4e4e;
+export const DateLabel = styled.div.attrs({ className: "date" })`
+  grid-area: date;
   text-align: left;
-  padding-left: 10px;
-  font-size: 24px;
-  margin-bottom: 10px;
+  font-size: ${({ theme }) => theme.step.body};
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+  color: ${({ theme }) => theme.color.ink};
+  padding-inline: ${({ theme }) => theme.space[1]};
 `;

@@ -1,54 +1,62 @@
 import React from "react";
-import Section from "../../../../components/section";
-import { Container } from "./styled";
-import { Col } from "react-flexbox-grid";
+import styled from "styled-components";
+import { Section, Container, Stack } from "../../../../components/layout";
+import SectionHeading from "../../../../components/section-heading";
 import Typography from "../../../../components/typography";
 import SkillItem from "../../../../components/skill-item";
+import { ShowScrollable } from "../../../../components/animation";
 import { SkillsLanguages, SkillsFrameworks, SkillsDevops } from "./const";
+
+const groups = [
+  { title: "Languages", items: SkillsLanguages },
+  { title: "Frameworks", items: SkillsFrameworks },
+  { title: "Devops", items: SkillsDevops },
+];
+
+// Every tile has exactly the same size in every group (sized for the widest group, six across),
+// with equal gaps, and each row is centred. The column count follows the number of items so a row
+// is never left with a lone tile: 4 -> 2x2 on phones, 5 and 6 -> three across.
+const Group = styled(Stack)`
+  container-type: inline-size;
+`;
+
+const Tiles = styled.div`
+  --gap: ${({ theme }) => theme.space[4]};
+  --tile: min(9.375rem, calc((100cqw - 2 * var(--gap)) / 3));
+  --cols-phone: ${({ $count }) => ($count % 3 === 1 ? 2 : 3)};
+  display: grid;
+  grid-template-columns: repeat(var(--cols-phone), var(--tile));
+  justify-content: center;
+  gap: var(--gap);
+
+  ${({ theme }) => theme.media.sm} {
+    --gap: ${({ theme }) => theme.space[5]};
+    --tile: min(9.375rem, calc((100cqw - 5 * var(--gap)) / 6));
+    grid-template-columns: repeat(${({ $count }) => $count}, var(--tile));
+  }
+`;
 
 function SkillsSection() {
   return (
-    <Section type="primary">
-      <Container center="xs">
-        <Col xs={12}>
-          <Typography
-            color="white"
-            variant="h2"
-            style={{ letterSpacing: "5.7px" }}
-          >
-            Skills
-          </Typography>
-        </Col>
-        <Col xs={12}>
-          <Typography color="white" variant="h3">
-            Languages
-          </Typography>
-        </Col>
-        {SkillsLanguages.map((item, index) => (
-          <Col md xs key={index}>
-            <SkillItem {...item} />
-          </Col>
-        ))}
-        <Col xs={12}>
-          <Typography color="white" variant="h3">
-            Frameworks
-          </Typography>
-        </Col>
-        {SkillsFrameworks.map((item, index) => (
-          <Col md xs key={index}>
-            <SkillItem {...item} />
-          </Col>
-        ))}
-        <Col xs={12}>
-          <Typography color="white" variant="h3">
-            Devops
-          </Typography>
-        </Col>
-        {SkillsDevops.map((item, index) => (
-          <Col md xs key={index}>
-            <SkillItem {...item} />
-          </Col>
-        ))}
+    <Section id="skills" aria-labelledby="skills-title" $tone="dark">
+      <Container>
+        <Stack $align="center" $gap={7} $fill>
+          <ShowScrollable>
+            <SectionHeading id="skills-title" title="Skills" />
+          </ShowScrollable>
+          {groups.map(({ title, items }) => (
+            <Group key={title} $align="center" $gap={5} $fill>
+              <Typography variant="h3" color="onDark">
+                {title}
+              </Typography>
+              <Tiles $count={items.length}>
+                {items.map((item) => (
+                  <SkillItem {...item} key={item.title} />
+                ))}
+              </Tiles>
+            </Group>
+          ))}
+        </Stack>
       </Container>
     </Section>
   );

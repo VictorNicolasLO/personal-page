@@ -1,12 +1,7 @@
-import React from 'react';
-import { createRoot } from 'react-dom/client';
-import './index.css';
-import App from './App';
-import * as serviceWorker from './serviceWorker';
+import React from "react";
+import { createRoot } from "react-dom/client";
+// Self-hosted Nunito (same typeface as before, no third-party font request).
+import "@fontsource-variable/nunito/wght.css";
+import App from "./App";
 
-createRoot(document.getElementById('root')).render(<App />);
-
-// If you want your app to work offline and load faster, you can change
-// unregister() to register() below. Note this comes with some pitfalls.
-// Learn more about service workers: https://bit.ly/CRA-PWA
-serviceWorker.unregister();
+createRoot(document.getElementById("root")).render(<App />);

@@ -1,6 +1,9 @@
 import React, { useState } from "react";
 import styled, { keyframes } from "styled-components";
 import useIsIntersectingByObserver from "../../hooks/use-is-intersecting-by-observer";
+
+const OBSERVER_OPTIONS = { threshold: 0.25 };
+const HOOK_OPTIONS = { keepTrue: true };
 export const createAnimationComponent = ({
   keyframes: keyframesAnimation,
   component,
@@ -43,38 +46,33 @@ export const createAnimationScrolleableComponent = ({
 `;
   const AnimatedComponentWrapper = (props) => {
     const [element, setElement] = useState(null);
-    const isIntersecting = useIsIntersectingByObserver(
-      element,
-      { threshold: .5 }, { keepTrue: true }
-    );
+    const isIntersecting = useIsIntersectingByObserver(element, OBSERVER_OPTIONS, HOOK_OPTIONS);
 
     return (
       <AnnimatedComponent
         {...props}
         enableAnimation={isIntersecting}
-        ref={(comingElement) => { setElement(comingElement); }}
+        ref={setElement}
       />
     );
   };
   return AnimatedComponentWrapper;
 };
 
-// TODO
-export const createStatefulAnimationComponent = ({
-  keyframes: keyframesAnimation,
-  component,
-  easing: defaultEasing,
-  duration: defaultDuration,
-  extraCss,
-}) => (component ? styled(component) : styled.div)`
-  opacity: 0;
-  animation: ${keyframes`${keyframesAnimation}`} ${({ animationDuration }) =>
-    animationDuration || defaultDuration || 0}s;
-  animation-delay: ${({ animationDelay }) => animationDelay || 0}s;
-  animation-fill-mode: forwards;
-  ${({ animationEasing }) =>
-    animationEasing || defaultEasing
-      ? `animation-timing-function: ${animationEasing || defaultEasing};`
-      : ""};
-  ${extraCss}
-`;
+export const EASE_OUT_CIRC = "cubic-bezier(0,1.02,.5,1)";
+
+// Slides content up the first time it scrolls into view (used for section headings).
+export const ShowScrollable = createAnimationScrolleableComponent({
+  easing: EASE_OUT_CIRC,
+  duration: 0.8,
+  keyframes: `
+  from{
+    opacity:0;
+    transform:translateY(40px)
+  }
+  to{
+    opacity:1;
+    transform:translateY(0)
+  }
+  `,
+});

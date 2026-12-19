@@ -43,3 +43,19 @@ Commits are split per stage, so any stage can be reverted on its own.
 3. Migrate from Create React App to Vite.
 4. Update the stock Create React App `README.md` with real project docs.
 5. Review the ~20 open `dependabot/*` branches and delete the ones that are now obsolete.
+
+---
+
+## Update: polish (branch `polish`, from `development`)
+
+The original design is kept; this branch only refines it. See `DESIGN.md`.
+
+- Typography: Nunito restored and self-hosted, valid CSS, fluid scale, semantic h1/h2/h3/h4, real line-heights.
+- Spacing: one 4px scale and layout primitives (Section, Container, Stack, Cluster); no ad-hoc pixel margins.
+- Symmetry: equal-column timeline with a centered line and identical top/bottom framing, equal-size skill tiles
+  with centered rows, centered form button and footer, centered section intros.
+- Accessibility: real buttons/links, labelled inputs with inline errors, visible focus, aria on icons and tiles.
+- Performance: hero photo/portrait as AVIF/WebP/JPEG `<picture>`, Firebase lazy-loaded, dead code and unused
+  packages removed (flexbox-grid, react-scroll, react-spinners, axios, ...).
+- The `redesign` branch holds an earlier, different visual direction (not used).
+- Experience/skills wording is unchanged on purpose.

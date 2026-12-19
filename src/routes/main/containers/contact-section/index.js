@@ -1,57 +1,78 @@
-import React from 'react';
-import Section from '../../../../components/section';
-import { Container, CustomButton } from './styled';
-import Typography from '../../../../components/typography';
-import { Col } from 'react-flexbox-grid';
-import TextField from '../../../../components/text-field';
-import { useContactsProvider } from '../../providers/contact.provider';
-import useContactForm from './hooks/useContactForm';
-import NotificationMessage from '../../../../components/notification-message';
+import React from "react";
+import styled from "styled-components";
+import { Section, Container, Stack } from "../../../../components/layout";
+import SectionHeading from "../../../../components/section-heading";
+import Typography from "../../../../components/typography";
+import TextField from "../../../../components/text-field";
+import Button from "../../../../components/button";
+import NotificationMessage from "../../../../components/notification-message";
+import { ShowScrollable } from "../../../../components/animation";
+import { loadFirebase } from "../../../../firebase";
+import { useContactsProvider } from "../../providers/contact.provider";
+import useContactForm from "./hooks/useContactForm";
+
+// Visually hidden honeypot: real visitors never fill it, bots usually do.
+const Honeypot = styled.div`
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+`;
+
+const Failure = styled.p`
+  color: ${({ theme }) => theme.color.danger};
+  font-weight: 600;
+`;
+
 function ContactSection() {
-  const { emailInput, messageInput, nameInput, sendEmail } = useContactForm();
-  const { loading, emailSent, setEmailSent } = useContactsProvider();
+  const { emailInput, messageInput, nameInput, honeypotInput, sendEmail } = useContactForm();
+  const { loading, emailSent, setEmailSent, error } = useContactsProvider();
+
   return (
-    <Section className="contact" type="secondary">
-      <Container center="xs">
-        <Col xs={12}>
-          <Typography variant="h2" style={{ letterSpacing: '5.7px' }}>
-            Contact
-          </Typography>
-          <Typography style={{ marginTop: '5px' }} variant="h3">
-            Send me a message
-          </Typography>
-          <Typography variant="body1">
-            and I will contact you as soon as possible.
-          </Typography>
-        </Col>
-        <Col xs={12}>
-          <TextField label={'Name'} {...nameInput} />
-        </Col>
-        <Col xs={12}>
-          <TextField label={'Email'} {...emailInput} />
-        </Col>
-        <Col xs={12}>
-          <TextField multiline label={'Message'} {...messageInput} />
-        </Col>
-        <Col xs={12}>
-          <CustomButton
-            loading={loading}
-            disable={loading}
-            color="secondary"
-            size="medium"
-            label="Send message"
-            onClick={sendEmail}
-          />
-        </Col>
-        <NotificationMessage
-          message={'Great! now just wait a little I will contact you shortly!'}
-          open={emailSent}
-          closeTime={8}
-          onClose={() => {
-            setEmailSent(false);
-          }}
-        />
+    <Section id="contact" aria-labelledby="contact-title" $tone="light">
+      <Container $size="narrow">
+        <Stack $align="center" $gap={7} $fill>
+          <ShowScrollable>
+            <SectionHeading id="contact-title" title="Contact">
+              <Typography variant="h3">Send me a message</Typography>
+              <Typography variant="body">and I will contact you as soon as possible.</Typography>
+            </SectionHeading>
+          </ShowScrollable>
+
+          <form
+            noValidate
+            style={{ width: "100%" }}
+            onSubmit={(event) => {
+              event.preventDefault();
+              sendEmail();
+            }}
+            onFocus={() => loadFirebase().catch(() => {}) /* warm the Firebase chunks while typing */}
+          >
+            <Stack $gap={4}>
+              <TextField id="contact-name" label="Name" name="name" autoComplete="name" required maxLength={120} {...nameInput} />
+              <TextField id="contact-email" label="Email" name="email" type="email" autoComplete="email" required maxLength={200} {...emailInput} />
+              <TextField id="contact-message" label="Message" name="message" multiline required maxLength={3000} {...messageInput} />
+              <Honeypot aria-hidden="true">
+                <label>
+                  Leave this field empty
+                  <input type="text" name="website" tabIndex={-1} autoComplete="off" {...honeypotInput} />
+                </label>
+              </Honeypot>
+              <Stack $align="center" $gap={3}>
+                <Button type="submit" color="secondary" size="medium" label="Send message" loading={loading} />
+                <div role="alert">{error && <Failure>{error}</Failure>}</div>
+              </Stack>
+            </Stack>
+          </form>
+        </Stack>
       </Container>
+      <NotificationMessage
+        message="Great! now just wait a little I will contact you shortly!"
+        open={emailSent}
+        closeTime={8}
+        onClose={() => setEmailSent(false)}
+      />
     </Section>
   );
 }

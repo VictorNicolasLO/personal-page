@@ -1,20 +1,26 @@
-import React from 'react';
-import {
-  EventContainer,
-  InfoContainer,
-  TitleContainer,
-  DateContainer,
-} from './styled';
-import Card from '../../card';
+import React from "react";
+import { EventContainer, Info, Highlights, DateLabel } from "./styled";
+import Typography from "../../typography";
+import { formatMonth } from "../../../content/experience";
 
-function Event({ date, title, text, direction }) {
+function Event({ title, start, end, highlights }) {
   return (
-    <EventContainer>
-      <InfoContainer>
-        <TitleContainer>{title}</TitleContainer>
-        <Card>{text}</Card>
-      </InfoContainer>
-      <DateContainer className="date-container">{date}</DateContainer>
+    <EventContainer as="li">
+      <Info>
+        <Typography variant="h4" color="textMuted">
+          {title}
+        </Typography>
+        <Highlights>
+          {highlights.map((line) => (
+            <li key={line}>{line}</li>
+          ))}
+        </Highlights>
+      </Info>
+      <DateLabel>
+        <time dateTime={start}>{formatMonth(start)}</time>
+        {" - "}
+        {end ? <time dateTime={end}>{formatMonth(end)}</time> : "Present"}
+      </DateLabel>
     </EventContainer>
   );
 }

@@ -1,29 +1,63 @@
-import React from 'react';
-import {
-  TextFieldContainer,
-  InputText,
-  LabelContainer,
-  InputArea,
-  ErrorContainer,
-} from './styled';
+import React, { useId } from "react";
+import styled from "styled-components";
 
-function TextField({ label, multiline, onInput, error, value }) {
+const Field = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: ${({ theme }) => theme.space[2]};
+  width: 100%;
+  text-align: left;
+`;
+
+const Label = styled.label`
+  padding-left: ${({ theme }) => theme.space[1]};
+  font-size: ${({ theme }) => theme.step.body};
+  font-weight: 500;
+`;
+
+const control = `
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 2px solid transparent;
+  border-radius: 5px;
+  background: #fff;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  -webkit-appearance: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+
+  &:focus { outline: none; border-color: #262626; box-shadow: 0 0 0 3px rgb(38 38 38 / 0.2); }
+  &[aria-invalid="true"] { border-color: #c62828; }
+`;
+
+const Input = styled.input`${control}`;
+const Area = styled.textarea`${control} min-height: 12.5rem; resize: vertical;`;
+
+// Space for one line is always reserved, so showing an error never moves the layout.
+const ErrorText = styled.p`
+  min-height: 1.5em;
+  padding-left: ${({ theme }) => theme.space[1]};
+  color: ${({ theme }) => theme.color.danger};
+  font-size: ${({ theme }) => theme.step.caption};
+  line-height: 1.5;
+`;
+
+function TextField({ label, multiline, error, id, ...inputProps }) {
+  const autoId = useId();
+  const fieldId = id || autoId;
+  const errorId = `${fieldId}-error`;
+  const Control = multiline ? Area : Input;
   return (
-    <TextFieldContainer>
-      <LabelContainer>{label}</LabelContainer>
-      {multiline ? (
-        <InputArea value={value} onInput={onInput} />
-      ) : (
-        <InputText value={value} onInput={onInput} />
-      )}
-      <ErrorContainer
-        style={{
-          opacity: error ? 1 : 0,
-          transform: `translateY(${error ? 10 : 0}px)`,
-        }}>
-        {error || <br />}
-      </ErrorContainer>
-    </TextFieldContainer>
+    <Field>
+      <Label htmlFor={fieldId}>{label}</Label>
+      <Control
+        id={fieldId}
+        aria-invalid={error ? "true" : undefined}
+        aria-describedby={errorId}
+        {...inputProps}
+      />
+      <ErrorText id={errorId}>{error || ""}</ErrorText>
+    </Field>
   );
 }
 

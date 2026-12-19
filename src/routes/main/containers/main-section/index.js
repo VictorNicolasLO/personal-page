@@ -1,113 +1,148 @@
 import React from "react";
-import Section from "../../../../components/section";
-import { Col, Row } from "react-flexbox-grid";
-import ProfilePhoto from "../../../../components/profile-photo";
-import ProfilePhotoIMG from "../../../../assets/images/profile.jpeg";
+import styled, { keyframes } from "styled-components";
+import { Section, Container, Stack, Cluster } from "../../../../components/layout";
 import Typography from "../../../../components/typography";
 import SocialediaButton from "../../../../components/social-media-button";
+import Button from "../../../../components/button";
+import { AnimationBottomToUp } from "../../../../components/animations";
+import { profile } from "../../../../content/profile";
 import linkedinLogo from "../../../../assets/images/linkedin-logo.png";
 import githubLogo from "../../../../assets/images/github-logo.png";
-import { Line, SocialContainers, Container, BackDrop } from "./styled";
-import Button from "../../../../components/button";
-import MainBackground from "../../../../assets/all-images/landscape-in-mountains-1365333.png";
-import { Link } from "react-scroll";
-import { AnimationBottomToUp } from "../../../../components/animations";
+import bg800avif from "../../../../assets/hero/landscape-800.avif";
+import bg1600avif from "../../../../assets/hero/landscape-1600.avif";
+import bg800webp from "../../../../assets/hero/landscape-800.webp";
+import bg1600webp from "../../../../assets/hero/landscape-1600.webp";
+import bg800jpg from "../../../../assets/hero/landscape-800.jpg";
+import bg1600jpg from "../../../../assets/hero/landscape-1600.jpg";
+import me288avif from "../../../../assets/hero/profile-288.avif";
+import me576avif from "../../../../assets/hero/profile-576.avif";
+import me288webp from "../../../../assets/hero/profile-288.webp";
+import me576webp from "../../../../assets/hero/profile-576.webp";
+import me288jpg from "../../../../assets/hero/profile-288.jpg";
+import me576jpg from "../../../../assets/hero/profile-576.jpg";
 
 const EASE_OUT_CIRC = "cubic-bezier(0,1.02,.5,1)";
-const ANIMATION_TIME = 1;
+const ANIMATION_TIME = 0.9;
 const DELAY_FACTOR = 0.1;
+
+const showLine = keyframes`
+  from { opacity: 0; transform: scaleX(0); }
+  to { opacity: 1; transform: scaleX(1); }
+`;
+
+// The photo stays put while the page scrolls over it (the original "fixed" look). A fixed <img>
+// inside a clipped box does this without background-attachment, which jumps on mobile browsers.
+const Backdrop = styled.picture`
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0);
+
+  img {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+`;
+
+const Scrim = styled.div`
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+`;
+
+const Content = styled(Container)`
+  position: relative;
+`;
+
+const Portrait = styled.picture`
+  width: 12.5rem;
+  height: 12.5rem;
+  overflow: hidden;
+  border-radius: 50%;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(10%);
+  }
+`;
+
+// Same width as the name so the rule frames the title symmetrically.
+const Line = styled.div`
+  width: 100%;
+  max-width: 37.5rem;
+  height: 2px;
+  background: ${({ theme }) => theme.color.white};
+  opacity: 0;
+  transform-origin: center;
+  animation: ${showLine} 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.7s forwards;
+`;
+
 function MainSection() {
   return (
-    <Section
-      type="primary"
-      style={{
-        position: "relative",
-        background: `url("${MainBackground}") no-repeat fixed center`,
-        transition: "1s",
-        backgroundSize: "cover",
-        backgroundRepeat: "no-repeat",
-        backgroundAttachment: "fixed",
-      }}
-    >
-      <BackDrop />
-      <Container center="xs">
-        <Col xs={12}>
-          <AnimationBottomToUp
-            animationEasing={EASE_OUT_CIRC}
-            time={ANIMATION_TIME}
-            delay={0}
-          >
-            <ProfilePhoto src={ProfilePhotoIMG} />
-          </AnimationBottomToUp>
-        </Col>
-
-        <Col xs={12}>
-          <AnimationBottomToUp
-            animationEasing={EASE_OUT_CIRC}
-            time={ANIMATION_TIME}
-            delay={DELAY_FACTOR * 1}
-          >
-            <Typography color="white" variant="h1">
-              Víctor Nicolás
-            </Typography>
-          </AnimationBottomToUp>
-
-          <Line />
-
-          <AnimationBottomToUp
-            animationEasing={EASE_OUT_CIRC}
-            time={ANIMATION_TIME}
-            delay={DELAY_FACTOR * 2}
-          >
-            <Typography color="white" variant="h3">
-              Software Engineer
-            </Typography>
-          </AnimationBottomToUp>
-        </Col>
-
-        <Col xs={12}>
-          <AnimationBottomToUp
-            animationEasing={EASE_OUT_CIRC}
-            time={ANIMATION_TIME}
-            delay={DELAY_FACTOR * 3}
-          >
-            <Row center="xs">
-              <SocialContainers>
-                <SocialediaButton
-                  href={"https://github.com/VictorNicolasLO"}
-                  src={githubLogo}
+    <Section id="top" $tone="dark" style={{ overflow: "hidden" }}>
+      <Backdrop>
+        <source type="image/avif" srcSet={`${bg800avif} 800w, ${bg1600avif} 1600w`} sizes="100vw" />
+        <source type="image/webp" srcSet={`${bg800webp} 800w, ${bg1600webp} 1600w`} sizes="100vw" />
+        <img
+          src={bg1600jpg}
+          srcSet={`${bg800jpg} 800w, ${bg1600jpg} 1600w`}
+          sizes="100vw"
+          alt=""
+          width="1600"
+          height="1027"
+          decoding="async"
+        />
+      </Backdrop>
+      <Scrim />
+      <Content $size="narrow">
+        <Stack $align="center" $gap={7} $fill>
+          <Stack $align="center" $gap={5} $fill>
+            <AnimationBottomToUp animationEasing={EASE_OUT_CIRC} time={ANIMATION_TIME} delay={0}>
+              <Portrait>
+                <source type="image/avif" srcSet={`${me288avif} 288w, ${me576avif} 576w`} sizes="200px" />
+                <source type="image/webp" srcSet={`${me288webp} 288w, ${me576webp} 576w`} sizes="200px" />
+                <img
+                  src={me576jpg}
+                  srcSet={`${me288jpg} 288w, ${me576jpg} 576w`}
+                  sizes="200px"
+                  alt={`Portrait of ${profile.name}`}
+                  width="288"
+                  height="288"
                 />
-              </SocialContainers>
-              <SocialContainers>
-                <SocialediaButton
-                  href="https://www.linkedin.com/in/victor-nicolas-lizarraga-ochoa-4949b1144/"
-                  src={linkedinLogo}
-                />
-              </SocialContainers>
-            </Row>
+              </Portrait>
+            </AnimationBottomToUp>
+
+            <Stack $align="center" $gap={3} $fill>
+              <AnimationBottomToUp animationEasing={EASE_OUT_CIRC} time={ANIMATION_TIME} delay={DELAY_FACTOR}>
+                <Typography variant="h1" color="onDark">
+                  {profile.name}
+                </Typography>
+              </AnimationBottomToUp>
+              <Line />
+              <AnimationBottomToUp animationEasing={EASE_OUT_CIRC} time={ANIMATION_TIME} delay={DELAY_FACTOR * 2}>
+                <Typography variant="h3" color="onDark" as="p">
+                  {profile.role}
+                </Typography>
+              </AnimationBottomToUp>
+            </Stack>
+
+            <AnimationBottomToUp animationEasing={EASE_OUT_CIRC} time={ANIMATION_TIME} delay={DELAY_FACTOR * 3}>
+              <Cluster $gap={5}>
+                <SocialediaButton href={profile.links.github} src={githubLogo} label="GitHub profile" />
+                <SocialediaButton href={profile.links.linkedin} src={linkedinLogo} label="LinkedIn profile" />
+              </Cluster>
+            </AnimationBottomToUp>
+          </Stack>
+
+          <AnimationBottomToUp animationEasing={EASE_OUT_CIRC} time={ANIMATION_TIME} delay={DELAY_FACTOR * 4}>
+            <Button as="a" href="#contact" label="Let's talk!" size="large" color="primary" />
           </AnimationBottomToUp>
-        </Col>
-        <AnimationBottomToUp
-          animationEasing={EASE_OUT_CIRC}
-          time={ANIMATION_TIME}
-          delay={DELAY_FACTOR * 4}
-        >
-          <Link
-            activeClass="active"
-            to="contact"
-            spy={true}
-            smooth={true}
-            duration={900}
-          >
-            <Button
-              style={{ marginTop: "100px" }}
-              label="Let's talk!"
-              size="large"
-              color="primary"
-            />
-          </Link>
-        </AnimationBottomToUp>
-      </Container>
+        </Stack>
+      </Content>
     </Section>
   );
 }

@@ -1,22 +1,17 @@
 import React from "react";
-import "./App.css";
-import { ThemeProvider } from "./providers/theme.provider";
+import { ThemeProvider } from "styled-components";
 import { BrowserRouter } from "react-router-dom";
 import MainRouter from "./router";
-function App() {
-  const themeProps = {
-    color: {
-      primary: "#FFFFFF",
-      secondary: "#262626",
-    },
-  };
+import { theme, GlobalStyle } from "./theme";
 
+function App() {
   return (
-        <ThemeProvider {...themeProps}>
-          <BrowserRouter>
-            <MainRouter />
-          </BrowserRouter>
-        </ThemeProvider>
+    <ThemeProvider theme={theme}>
+      <GlobalStyle />
+      <BrowserRouter>
+        <MainRouter />
+      </BrowserRouter>
+    </ThemeProvider>
   );
 }
 

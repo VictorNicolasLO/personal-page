@@ -1,42 +1,24 @@
 import React from "react";
-import Section from "../../../../components/section";
-import { Col } from "react-flexbox-grid";
+import { Section, Container, Stack } from "../../../../components/layout";
+import SectionHeading from "../../../../components/section-heading";
 import Typography from "../../../../components/typography";
 import TimeLine from "../../../../components/time-line";
-import { events } from "./const";
-import { Container, ShowScrollable } from "./styled";
+import { ShowScrollable } from "../../../../components/animation";
+import { experience } from "../../../../content/experience";
+import { profile } from "../../../../content/profile";
 
 function ExperienceSection() {
   return (
-    <Section>
-      <Container center="xs">
-        <Col xs={12}>
+    <Section id="experience" aria-labelledby="experience-title" $tone="light">
+      <Container>
+        <Stack $align="center" $gap={7} $fill>
           <ShowScrollable>
-            <Typography
-              color="#262626"
-              variant="h2"
-              style={{ letterSpacing: "5.7px" }}
-            >
-              Work experience
-            </Typography>
+            <SectionHeading id="experience-title" title="Work experience">
+              <Typography variant="lead">{profile.summary}</Typography>
+            </SectionHeading>
           </ShowScrollable>
-        </Col>
-        <Col xs={12}>
-          <ShowScrollable animationDelay={0.2}>
-            <Typography
-              color="#262626"
-              variant="body1"
-              style={{
-                textAlign: "left",
-              }}
-            >
-Passionate about event-driven architectures, microservices, and scalable system design. Experienced across the full development lifecycle, from frontend, backend and DevOps. Always exploring new technologies to create efficient and resilient systems.
-            </Typography>
-          </ShowScrollable>
-        </Col>
-        <Col xs={12}>
-          <TimeLine events={events} />
-        </Col>
+          <TimeLine events={experience} />
+        </Stack>
       </Container>
     </Section>
   );
