@@ -15,9 +15,13 @@ const GlobalStyle = createGlobalStyle`
     --field-border: transparent;
   }
 
-  /* Follows the system setting. Charcoal bands and the hero photo stay as they are. */
+  :root[data-theme="light"] { color-scheme: light; }
+
+  /* Follows the system setting unless the visitor picked a theme with the toggle (data-theme).
+     Charcoal bands and the hero photo stay as they are. */
   @media (prefers-color-scheme: dark) {
-    :root {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
       --paper: #1b1b1b;
       --text: #e6e6e6;
       --text-muted: #bdbdbd;
@@ -27,6 +31,17 @@ const GlobalStyle = createGlobalStyle`
       --danger: #ff8a80;
       --field-border: #4a4a4a;
     }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #1b1b1b;
+    --text: #e6e6e6;
+    --text-muted: #bdbdbd;
+    --card: #262626;
+    --card-text: #e6e6e6;
+    --line: #6b6b6b;
+    --danger: #ff8a80;
+    --field-border: #4a4a4a;
   }
 
   html {
