@@ -20,8 +20,8 @@ function TimeLine({ events }) {
       <TopDot aria-hidden="true" />
       <BottomDot aria-hidden="true" />
       <EventList id={listId}>
-        {shown.map((item, index) => (
-          <Event {...item} latest={index === 0} key={item.id} />
+        {shown.map((item) => (
+          <Event {...item} key={item.id} />
         ))}
       </EventList>
       {collapsible && (

@@ -77,27 +77,6 @@ export const Highlights = styled.ul`
   }
 `;
 
-export const LatestTag = styled.span`
-  display: block;
-  width: fit-content;
-  margin-bottom: ${({ theme }) => theme.space[2]};
-  padding: 0 ${({ theme }) => theme.space[3]};
-  border-radius: ${({ theme }) => theme.radius.pill};
-  background: ${({ theme }) => theme.color.text};
-  color: ${({ theme }) => theme.color.paper};
-  font-size: ${({ theme }) => theme.step.caption};
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-
-  /* Even rows put the date on the left, so the tag hugs the line from that side too. */
-  ${({ theme }) => theme.media.sm} {
-    li:nth-child(even) & {
-      margin-left: auto;
-    }
-  }
-`;
-
 export const DateLabel = styled.div.attrs({ className: "date" })`
   grid-area: date;
   text-align: left;
