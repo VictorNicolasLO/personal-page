@@ -94,11 +94,11 @@ export const TopDot = styled(Dot)`
     inset: 0;
     border-radius: 50%;
     background: ${({ theme }) => theme.color.text};
-    animation: ${pulse} 1.4s ease-out infinite;
+    animation: ${pulse} 2.4s ease-out infinite;
   }
 
   > i:nth-child(2) {
-    animation-delay: 0.7s;
+    animation-delay: 1.2s;
   }
 `;
 
