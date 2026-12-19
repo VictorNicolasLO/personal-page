@@ -25,14 +25,15 @@ export const EventList = styled.ol`
   }
 `;
 
+// The line stops one small gap short of the end dots instead of running behind them.
 export const VerticalLine = styled.div`
   display: none;
 
   ${({ theme }) => theme.media.sm} {
     display: block;
     position: absolute;
-    top: 0;
-    bottom: 0;
+    top: calc(${DOT} + ${({ theme }) => theme.space[2]});
+    bottom: calc(${DOT} + ${({ theme }) => theme.space[2]});
     left: 50%;
     width: 2px;
     transform: translateX(-50%);
