@@ -45,15 +45,20 @@ const css = `
 #root[data-shell] .so{display:flex;justify-content:center;gap:1.5rem}
 #root[data-shell] .so span{display:block;width:3.125rem;height:3.125rem;overflow:hidden;border-radius:50%}
 #root[data-shell] .so img{width:100%;height:100%}
+@keyframes ru{from{opacity:0;transform:translateY(1.5rem)}to{opacity:1;transform:none}}
+@keyframes sl{from{opacity:0;transform:scaleX(0)}to{opacity:1;transform:scaleX(1)}}
+#root[data-shell] .a{animation:ru .7s cubic-bezier(.22,1,.36,1) both}
+#root[data-shell] .ln{transform-origin:center;animation:sl .8s cubic-bezier(.16,1,.3,1) .7s both}
+@media (prefers-reduced-motion:reduce){#root[data-shell] .a,#root[data-shell] .ln{animation:none}}
 #root[data-shell] .bt{display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;padding:1.5rem 3rem;border-radius:50px;background:#fff;color:#262626;box-shadow:0 3px 6px #00000029;font-size:clamp(1.15rem,1.05rem + .5vw,1.5rem);font-weight:400;letter-spacing:.16em;line-height:1.2;text-decoration:none}
 `.replace(/\n/g, "");
 
 const shell = `<style>body{margin:0;background:#262626}${css}</style>
 <div class="s"><picture class="bd"><source type="image/avif" srcset="${bg("avif")}" sizes="100vw"><source type="image/webp" srcset="${bg("webp")}" sizes="100vw"><img src="${file("landscape-1600.jpg")}" srcset="${bg("jpg")}" sizes="100vw" alt="" width="1600" height="1027" fetchpriority="high"></picture><div class="sc"></div>
-<div class="c"><div class="g"><picture class="pt"><source type="image/avif" srcset="${me("avif")}" sizes="200px"><source type="image/webp" srcset="${me("webp")}" sizes="200px"><img src="${file("profile-576.jpg")}" srcset="${me("jpg")}" sizes="200px" alt="Portrait of Víctor Nicolás" width="288" height="288"></picture>
-<div class="t"><h1>Víctor Nicolás</h1><div class="ln"></div><p class="r">Software Engineer</p><ul class="tg"><li>Event-driven architectures</li><li>Microservices</li><li>Scalable systems</li></ul></div>
-<div class="so"><span><img src="${icon("github-logo.png")}" alt="" width="50" height="50"></span><span><img src="${icon("linkedin-logo.png")}" alt="" width="50" height="50"></span></div></div>
-<a class="bt" href="#contact">Let's talk!</a></div></div>`;
+<div class="c"><div class="g"><picture class="pt a" style="animation-delay:0s"><source type="image/avif" srcset="${me("avif")}" sizes="200px"><source type="image/webp" srcset="${me("webp")}" sizes="200px"><img src="${file("profile-576.jpg")}" srcset="${me("jpg")}" sizes="200px" alt="Portrait of Víctor Nicolás" width="288" height="288"></picture>
+<div class="t"><h1 class="a" style="animation-delay:.1s">Víctor Nicolás</h1><div class="ln"></div><p class="r a" style="animation-delay:.2s">Software Engineer</p><ul class="tg a" style="animation-delay:.25s"><li>Event-driven architectures</li><li>Microservices</li><li>Scalable systems</li></ul></div>
+<div class="so a" style="animation-delay:.3s"><span><img src="${icon("github-logo.png")}" alt="" width="50" height="50"></span><span><img src="${icon("linkedin-logo.png")}" alt="" width="50" height="50"></span></div></div>
+<a class="bt a" style="animation-delay:.4s" href="#contact">Let's talk!</a></div></div>`;
 
 const indexPath = path.join(build, "index.html");
 let html = fs.readFileSync(indexPath, "utf8");

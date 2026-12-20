@@ -118,12 +118,9 @@ const Line = styled.div`
   height: 2px;
   background: ${({ theme }) => theme.color.white};
   transform-origin: center;
-  ${hasShell
-    ? ""
-    : css`
-        opacity: 0;
-        animation: ${showLine} 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.7s forwards;
-      `}
+  opacity: 0;
+  /* With the static first screen the line has been drawing since the page started. */
+  animation: ${showLine} 0.8s cubic-bezier(0.16, 1, 0.3, 1) ${hasShell ? 0.7 - performance.now() / 1000 : 0.7}s forwards;
 `;
 
 // Extra room at the bottom so the scroll cue never touches the content or the next band's edge.
