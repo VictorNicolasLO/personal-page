@@ -8,8 +8,7 @@ import { AnimationBottomToUp } from "../../../../components/animations";
 import { heroElapsed } from "../../../../utils/shell";
 import placeholders from "../../../../assets/hero/placeholders.json";
 import { profile } from "../../../../content/profile";
-import linkedinLogo from "../../../../assets/images/linkedin-logo.png";
-import githubLogo from "../../../../assets/images/github-logo.png";
+import socialPaths from "../../../../assets/social-paths.json";
 import bg800avif from "../../../../assets/hero/landscape-800.avif";
 import bg1600avif from "../../../../assets/hero/landscape-1600.avif";
 import bg800webp from "../../../../assets/hero/landscape-800.webp";
@@ -215,8 +214,8 @@ function MainSection() {
 
             <AnimationBottomToUp animationEasing={EASE_OUT_CIRC} time={ANIMATION_TIME} delay={DELAY_FACTOR * 3 - elapsed}>
               <Cluster $gap={5}>
-                <SocialediaButton href={profile.links.github} src={githubLogo} label="GitHub profile" />
-                <SocialediaButton href={profile.links.linkedin} src={linkedinLogo} label="LinkedIn profile" />
+                <SocialediaButton href={profile.links.github} path={socialPaths.github} label="GitHub profile" />
+                <SocialediaButton href={profile.links.linkedin} path={socialPaths.linkedin} label="LinkedIn profile" />
               </Cluster>
             </AnimationBottomToUp>
           </Stack>

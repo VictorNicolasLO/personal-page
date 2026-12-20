@@ -15,8 +15,8 @@ const file = (name) => {
 };
 const set = (base, ext, widths) => widths.map((w) => `${file(`${base}-${w}.${ext}`)} ${w}w`).join(", ");
 
-// The two social icons are small enough that the build inlines them, so read them from src.
-const icon = (name) => `data:image/png;base64,${fs.readFileSync(path.join(__dirname, "..", "src", "assets", "images", name)).toString("base64")}`;
+const social = require("../src/assets/social-paths.json");
+const mark = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 
 const bg = (ext) => set("landscape", ext, [800, 1600]);
 const me = (ext) => set("profile", ext, [288, 576]);
@@ -49,8 +49,8 @@ const css = `
 #root[data-shell] .tg{display:flex;flex-wrap:wrap;justify-content:center;gap:.25rem 1rem;list-style:none;color:rgba(255,255,255,.86);font-size:clamp(1rem,.96rem + .2vw,1.125rem);letter-spacing:.06em}
 #root[data-shell] .tg li+li::before{content:"·";margin-right:1rem}
 #root[data-shell] .so{display:flex;justify-content:center;gap:1.5rem}
-#root[data-shell] .so span{display:block;width:3.125rem;height:3.125rem;overflow:hidden;border-radius:50%}
-#root[data-shell] .so img{width:100%;height:100%}
+#root[data-shell] .so span{display:grid;place-items:center;width:3.125rem;height:3.125rem;border-radius:50%;background:#fff;color:#262626}
+#root[data-shell] .so svg{width:56%;height:56%;fill:currentColor}
 @keyframes ru{from{opacity:0;transform:translateY(100px)}to{opacity:1;transform:translateY(0)}}
 @keyframes sl{from{opacity:0;transform:scaleX(0)}to{opacity:1;transform:scaleX(1)}}
 #root[data-shell] .a{animation:ru 1s cubic-bezier(0,1.02,.5,1) both;animation-play-state:paused}
@@ -64,7 +64,7 @@ const shell = `<style>body{margin:0;background:#262626}${css}</style>
 <div class="s"><picture class="bd"><source type="image/avif" srcset="${bg("avif")}" sizes="100vw"><source type="image/webp" srcset="${bg("webp")}" sizes="100vw"><img src="${file("landscape-1600.jpg")}" srcset="${bg("jpg")}" sizes="100vw" alt="" width="1600" height="1027" fetchpriority="high"></picture><div class="sc"></div>
 <div class="c"><div class="g"><picture class="pt a" style="animation-delay:0s"><source type="image/avif" srcset="${me("avif")}" sizes="200px"><source type="image/webp" srcset="${me("webp")}" sizes="200px"><img src="${file("profile-576.jpg")}" srcset="${me("jpg")}" sizes="200px" alt="Portrait of Víctor Nicolás" width="288" height="288"></picture>
 <div class="t"><h1 class="a" style="animation-delay:.1s">Víctor Nicolás</h1><div class="ln"></div><p class="r a" style="animation-delay:.2s">Software Engineer</p><ul class="tg a" style="animation-delay:.25s"><li>Event-driven architectures</li><li>Microservices</li><li>Scalable systems</li></ul></div>
-<div class="so a" style="animation-delay:.3s"><span><img src="${icon("github-logo.png")}" alt="" width="50" height="50"></span><span><img src="${icon("linkedin-logo.png")}" alt="" width="50" height="50"></span></div></div>
+<div class="so a" style="animation-delay:.3s"><span>${mark(social.github)}</span><span>${mark(social.linkedin)}</span></div></div>
 <a class="bt a" style="animation-delay:.4s" href="#contact">Let's talk!</a></div></div>`;
 
 const indexPath = path.join(build, "index.html");
