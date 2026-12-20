@@ -61,14 +61,17 @@ export const createAnimationScrolleableComponent = ({
 
 export const EASE_OUT_CIRC = "cubic-bezier(0,1.02,.5,1)";
 
+// Scroll reveals: a softer ease-out than the hero's, so the rise is visible instead of snapping into place.
+export const EASE_SCROLL = "cubic-bezier(0.25, 0.6, 0.3, 1)";
+
 // Slides content up the first time it scrolls into view (used for section headings).
 export const ShowScrollable = createAnimationScrolleableComponent({
-  easing: EASE_OUT_CIRC,
-  duration: 0.8,
+  easing: EASE_SCROLL,
+  duration: 1.1,
   keyframes: `
   from{
     opacity:0;
-    transform:translateY(40px)
+    transform:translateY(80px)
   }
   to{
     opacity:1;
