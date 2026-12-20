@@ -182,8 +182,9 @@ export const Extra = styled.div`
     min-height: 0;
     overflow: hidden;
     /* room for the cards' shadow and hover lift, which overflow:hidden would clip */
-    margin: -4px;
-    padding: 4px 4px 14px;
+    margin: ${({ $open }) => ($open ? "-4px" : "0")};
+    padding: ${({ $open }) => ($open ? "4px 4px 14px" : "0")};
+    transition: margin 0.7s cubic-bezier(0, 1.02, 0.5, 1), padding 0.7s cubic-bezier(0, 1.02, 0.5, 1);
   }
 
   ${({ $open }) =>

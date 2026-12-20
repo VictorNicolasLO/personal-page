@@ -49,8 +49,8 @@ const css = `
 #root[data-shell] .tg{display:flex;flex-wrap:wrap;justify-content:center;gap:.25rem 1rem;list-style:none;color:rgba(255,255,255,.86);font-size:clamp(1rem,.96rem + .2vw,1.125rem);letter-spacing:.06em}
 #root[data-shell] .tg li+li::before{content:"·";margin-right:1rem}
 #root[data-shell] .so{display:flex;justify-content:center;gap:1.5rem}
-#root[data-shell] .so span{display:grid;place-items:center;width:3.125rem;height:3.125rem;border-radius:50%;background:#fff;color:#262626}
-#root[data-shell] .so svg{width:56%;height:56%;fill:currentColor}
+#root[data-shell] .so span{display:grid;place-items:center;width:3.125rem;height:3.125rem;color:#fff}
+#root[data-shell] .so svg{width:68%;height:68%;fill:currentColor}
 @keyframes ru{from{opacity:0;transform:translateY(100px)}to{opacity:1;transform:translateY(0)}}
 @keyframes sl{from{opacity:0;transform:scaleX(0)}to{opacity:1;transform:scaleX(1)}}
 #root[data-shell] .a{animation:ru 1s cubic-bezier(0,1.02,.5,1) both;animation-play-state:paused}
