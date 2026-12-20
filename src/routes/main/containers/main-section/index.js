@@ -123,7 +123,7 @@ const Line = styled.div`
   animation: ${showLine} 0.8s cubic-bezier(0.16, 1, 0.3, 1) ${() => 0.7 - heroElapsed()}s forwards;
 `;
 
-// Extra room at the bottom so the scroll cue never touches the content or the next band's edge.
+// Extra room at the bottom so the scroll cue never touches the content.
 const Hero = styled(Section)`
   padding-bottom: calc(${({ theme }) => theme.layout.sectionSpace} + ${({ theme }) => theme.space[7]});
   overflow-x: clip;

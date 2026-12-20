@@ -47,7 +47,7 @@ const Tiles = styled.div`
 
 function SkillsSection() {
   return (
-    <Section id="skills" aria-labelledby="skills-title" $tone="dark" $edge>
+    <Section id="skills" aria-labelledby="skills-title" $tone="dark">
       <Container>
         <Stack $align="center" $gap={7} $fill>
           <ShowScrollable>
