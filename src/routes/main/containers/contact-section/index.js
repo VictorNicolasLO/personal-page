@@ -60,7 +60,15 @@ function ContactSection() {
                 </label>
               </Honeypot>
               <Stack $align="center" $gap={3}>
-                <Button type="submit" color="secondary" size="medium" label="Send message" loading={loading} />
+                <Button type="submit" color="secondary" size="medium" label={
+                    <>
+                      Send message
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M22 2 11 13" />
+                        <path d="M22 2 15 22l-4-9-9-4z" />
+                      </svg>
+                    </>
+                  } loading={loading} />
                 <div role="alert">{error && <Failure>{error}</Failure>}</div>
               </Stack>
             </Stack>
