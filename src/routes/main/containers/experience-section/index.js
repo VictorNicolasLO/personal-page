@@ -3,7 +3,7 @@ import { Section, Container, Stack } from "../../../../components/layout";
 import SectionHeading from "../../../../components/section-heading";
 import Typography from "../../../../components/typography";
 import TimeLine from "../../../../components/time-line";
-import Reveal from "../../../../components/reveal";
+import { ShowScrollable } from "../../../../components/animation";
 import { experience } from "../../../../content/experience";
 import { profile } from "../../../../content/profile";
 
@@ -12,11 +12,11 @@ function ExperienceSection() {
     <Section id="experience" aria-labelledby="experience-title" $tone="light" $edge>
       <Container>
         <Stack $align="center" $gap={7} $fill>
-          <Reveal>
+          <ShowScrollable>
             <SectionHeading id="experience-title" title="Work experience">
               <Typography variant="lead">{profile.summary}</Typography>
             </SectionHeading>
-          </Reveal>
+          </ShowScrollable>
           <TimeLine events={experience} />
         </Stack>
       </Container>

@@ -1,10 +1,10 @@
-import React from "react";
+import React, { useState } from "react";
 import styled, { css, keyframes } from "styled-components";
 import { Section, Container, Stack, Cluster } from "../../../../components/layout";
 import Typography from "../../../../components/typography";
 import SocialediaButton from "../../../../components/social-media-button";
 import Button from "../../../../components/button";
-import Reveal from "../../../../components/reveal";
+import { AnimationBottomToUp } from "../../../../components/animations";
 import { hasShell } from "../../../../utils/shell";
 import placeholders from "../../../../assets/hero/placeholders.json";
 import { profile } from "../../../../content/profile";
@@ -28,8 +28,9 @@ const nudge = keyframes`
   to { transform: translateY(0.5rem); }
 `;
 
-// Seconds between hero items as they fade in.
-const STEP = 0.1;
+const EASE_OUT_CIRC = "cubic-bezier(0,1.02,.5,1)";
+const ANIMATION_TIME = 0.9;
+const DELAY_FACTOR = 0.1;
 
 const showLine = keyframes`
   from { opacity: 0; transform: scaleX(0); }
@@ -148,6 +149,10 @@ const ScrollCue = styled.a`
 `;
 
 function MainSection() {
+  // With the static first screen the same animation has been playing since the page started;
+  // starting these "late" by that long makes the hand-over continue the motion.
+  const [elapsed] = useState(() => (hasShell ? performance.now() / 1000 : 0));
+
   return (
     <Hero id="top" $tone="dark">
       <Backdrop>
@@ -170,7 +175,7 @@ function MainSection() {
       <Content $size="narrow">
         <Stack $align="center" $gap={7} $fill>
           <Stack $align="center" $gap={5} $fill>
-            <Reveal instant delay={0}>
+            <AnimationBottomToUp animationEasing={EASE_OUT_CIRC} time={ANIMATION_TIME} delay={0 - elapsed}>
               <Portrait>
                 <source type="image/avif" srcSet={`${me288avif} 288w, ${me576avif} 576w`} sizes="200px" />
                 <source type="image/webp" srcSet={`${me288webp} 288w, ${me576webp} 576w`} sizes="200px" />
@@ -185,40 +190,40 @@ function MainSection() {
                   onLoad={(e) => (e.currentTarget.dataset.loaded = "")}
                 />
               </Portrait>
-            </Reveal>
+            </AnimationBottomToUp>
 
             <Stack $align="center" $gap={3} $fill>
-              <Reveal instant delay={STEP}>
+              <AnimationBottomToUp animationEasing={EASE_OUT_CIRC} time={ANIMATION_TIME} delay={DELAY_FACTOR - elapsed}>
                 <Typography variant="h1" color="onDark">
                   {profile.name}
                 </Typography>
-              </Reveal>
+              </AnimationBottomToUp>
               <Line />
-              <Reveal instant delay={STEP * 2}>
+              <AnimationBottomToUp animationEasing={EASE_OUT_CIRC} time={ANIMATION_TIME} delay={DELAY_FACTOR * 2 - elapsed}>
                 <Typography variant="h3" color="onDark" as="p">
                   {profile.role}
                 </Typography>
-              </Reveal>
-              <Reveal instant delay={STEP * 2.5}>
+              </AnimationBottomToUp>
+              <AnimationBottomToUp animationEasing={EASE_OUT_CIRC} time={ANIMATION_TIME} delay={DELAY_FACTOR * 2.5 - elapsed}>
                 <Tagline>
                   {profile.tagline.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
                 </Tagline>
-              </Reveal>
+              </AnimationBottomToUp>
             </Stack>
 
-            <Reveal instant delay={STEP * 3}>
+            <AnimationBottomToUp animationEasing={EASE_OUT_CIRC} time={ANIMATION_TIME} delay={DELAY_FACTOR * 3 - elapsed}>
               <Cluster $gap={5}>
                 <SocialediaButton href={profile.links.github} src={githubLogo} label="GitHub profile" />
                 <SocialediaButton href={profile.links.linkedin} src={linkedinLogo} label="LinkedIn profile" />
               </Cluster>
-            </Reveal>
+            </AnimationBottomToUp>
           </Stack>
 
-          <Reveal instant delay={STEP * 4}>
+          <AnimationBottomToUp animationEasing={EASE_OUT_CIRC} time={ANIMATION_TIME} delay={DELAY_FACTOR * 4 - elapsed}>
             <Button as="a" href="#contact" label="Let's talk!" size="large" color="primary" />
-          </Reveal>
+          </AnimationBottomToUp>
         </Stack>
       </Content>
       <ScrollCue href="#experience" aria-label="Scroll to work experience">

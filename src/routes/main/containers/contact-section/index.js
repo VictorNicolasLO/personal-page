@@ -6,7 +6,7 @@ import Typography from "../../../../components/typography";
 import TextField from "../../../../components/text-field";
 import Button from "../../../../components/button";
 import NotificationMessage from "../../../../components/notification-message";
-import Reveal from "../../../../components/reveal";
+import { ShowScrollable } from "../../../../components/animation";
 import { loadFirebase } from "../../../../firebase";
 import { useContactsProvider } from "../../providers/contact.provider";
 import useContactForm from "./hooks/useContactForm";
@@ -33,12 +33,12 @@ function ContactSection() {
     <Section id="contact" aria-labelledby="contact-title" $tone="light" $edge>
       <Container $size="narrow">
         <Stack $align="center" $gap={7} $fill>
-          <Reveal>
+          <ShowScrollable>
             <SectionHeading id="contact-title" title="Contact">
               <Typography variant="h3">Send me a message</Typography>
               <Typography variant="body">and I will contact you as soon as possible.</Typography>
             </SectionHeading>
-          </Reveal>
+          </ShowScrollable>
 
           <form
             noValidate
