@@ -76,11 +76,11 @@ export const EventDot = styled.span`
   }
 `;
 
-// Technologies sit under the date, as a small caption away from the cards. It follows the date's
-// alignment (right on the left-hand column).
+// Technologies sit right under the title as a small caption (the negative margin tucks it up
+// against the title, cancelling part of the column gap).
 export const TechLine = styled.span`
   display: block;
-  margin-top: ${({ theme }) => theme.space[1]};
+  margin-top: -${({ theme }) => theme.space[2]};
   color: ${({ theme }) => theme.color.textMuted};
   font-size: ${({ theme }) => theme.step.caption};
   font-weight: 600;
