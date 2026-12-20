@@ -162,21 +162,25 @@ export const Highlights = styled.ul`
   }
 `;
 
-const rise = keyframes`
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: translateY(0); }
+const fade = keyframes`
+  from { opacity: 0; }
+  to { opacity: 1; }
 `;
 
-// The hidden lines open by animating the row height (0fr -> 1fr), then each card rises and fades in
-// one after another. Negative margins cancel the column gap while it is closed.
+const EASE = "cubic-bezier(0.4, 0, 0.2, 1)";
+
+// The hidden lines open by animating the row height (0fr -> 1fr) over 0.6 s while the cards fade in
+// one after another (0.16 s apart, no movement). Closing is quicker (0.4 s) and everything leaves
+// together. Margins and padding go to zero while closed so nothing is left showing.
 export const Extra = styled.div`
+  --t: ${({ $open }) => ($open ? "0.6s" : "0.4s")};
   display: grid;
   grid-template-rows: ${({ $open }) => ($open ? "1fr" : "0fr")};
   margin-top: ${({ $open, theme }) => ($open ? `-${theme.space[1]}` : "0")};
   margin-bottom: ${({ $open, theme }) => ($open ? "0" : `-${theme.space[3]}`)};
   visibility: ${({ $open }) => ($open ? "visible" : "hidden")};
-  transition: grid-template-rows 0.7s cubic-bezier(0, 1.02, 0.5, 1), margin 0.7s cubic-bezier(0, 1.02, 0.5, 1),
-    visibility 0s linear ${({ $open }) => ($open ? "0s" : "0.7s")};
+  transition: grid-template-rows var(--t) ${EASE}, margin var(--t) ${EASE},
+    visibility 0s linear ${({ $open }) => ($open ? "0s" : "0.4s")};
 
   > div {
     min-height: 0;
@@ -184,23 +188,24 @@ export const Extra = styled.div`
     /* room for the cards' shadow and hover lift, which overflow:hidden would clip */
     margin: ${({ $open }) => ($open ? "-4px" : "0")};
     padding: ${({ $open }) => ($open ? "4px 4px 14px" : "0")};
-    transition: margin 0.7s cubic-bezier(0, 1.02, 0.5, 1), padding 0.7s cubic-bezier(0, 1.02, 0.5, 1);
+    transition: margin var(--t) ${EASE}, padding var(--t) ${EASE};
   }
 
   ${({ $open }) =>
     $open &&
     css`
       li {
-        animation: ${rise} 0.8s cubic-bezier(0, 1.02, 0.5, 1) backwards;
+        animation: ${fade} 0.6s ${EASE} backwards;
       }
-      li:nth-child(2) { animation-delay: 0.1s; }
-      li:nth-child(3) { animation-delay: 0.2s; }
-      li:nth-child(4) { animation-delay: 0.3s; }
-      li:nth-child(5) { animation-delay: 0.4s; }
+      li:nth-child(2) { animation-delay: 0.16s; }
+      li:nth-child(3) { animation-delay: 0.32s; }
+      li:nth-child(4) { animation-delay: 0.48s; }
+      li:nth-child(5) { animation-delay: 0.64s; }
     `}
 
   @media (prefers-reduced-motion: reduce) {
     transition: none;
+    > div { transition: none; }
     li { animation: none; }
   }
 `;
