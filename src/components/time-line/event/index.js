@@ -1,6 +1,5 @@
 import React, { useId, useState } from "react";
-import { EventContainer, Info, Highlights, DateLabel, EventDot, TechLine, MoreButton } from "./styled";
-import Typography from "../../typography";
+import { EventContainer, Info, Highlights, DateEyebrow, Title, EventDot, TechLine, MoreButton } from "./styled";
 import { formatMonth } from "../../../content/experience";
 
 // Roles with more than three lines show two and tuck the rest behind a button.
@@ -25,9 +24,14 @@ function Event({ title, start, end, highlights, tech = [], latest }) {
         )}
       </EventDot>
       <Info>
-        <Typography variant="h4" color="textMuted">
+        <DateEyebrow>
+          <time dateTime={start}>{formatMonth(start)}</time>
+          {" – "}
+          {end ? <time dateTime={end}>{formatMonth(end)}</time> : "Present"}
+        </DateEyebrow>
+        <Title variant="h4" color="text">
           {title}
-        </Typography>
+        </Title>
         {tech.length > 0 && (
           <TechLine aria-label={`Technologies: ${tech.join(", ")}`}>
             {tech.map((name) => (
@@ -51,11 +55,6 @@ function Event({ title, start, end, highlights, tech = [], latest }) {
           </MoreButton>
         )}
       </Info>
-      <DateLabel>
-        <time dateTime={start}>{formatMonth(start)}</time>
-        {" - "}
-        {end ? <time dateTime={end}>{formatMonth(end)}</time> : "Present"}
-      </DateLabel>
     </EventContainer>
   );
 }

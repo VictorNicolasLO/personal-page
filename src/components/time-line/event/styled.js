@@ -1,29 +1,26 @@
 import styled from "styled-components";
 import { pulse } from "../styled";
+import Typography from "../../typography";
 import { createAnimationScrolleableComponent, EASE_OUT_CIRC } from "../../animation";
 
-// Mobile: date above the card. 40em+: two equal columns separated by a gutter that is centred on
-// the timeline line, so the card and the date are always the same distance from it.
+// Mobile: one column beside the line. 40em+: two equal columns separated by a gutter that is
+// centred on the timeline line; each role takes one column and alternates sides.
 const Base = styled.div`
   display: grid;
   position: relative;
-  grid-template-areas: "date" "info";
-  row-gap: ${({ theme }) => theme.space[3]};
+  grid-template-areas: "info";
   align-items: start;
 
   ${({ theme }) => theme.media.sm} {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-areas: "info date";
+    grid-template-areas: "info .";
     column-gap: ${({ theme }) => theme.space[8]};
   }
 
-  /* Alternate sides: even events put the card on the right and the date on the left. */
+  /* Alternate sides: even events go on the right. */
   ${({ theme }) => theme.media.sm} {
     &:nth-child(even) {
-      grid-template-areas: "date info";
-    }
-    &:nth-child(even) .date {
-      text-align: right;
+      grid-template-areas: ". info";
     }
   }
 `;
@@ -49,7 +46,7 @@ export const EventContainer = createAnimationScrolleableComponent({
 export const EventDot = styled.span`
   position: absolute;
   z-index: 1;
-  top: 0.3rem;
+  top: 0.1rem;
   left: calc(${({ theme }) => theme.space[6]} * -1);
   width: 1rem;
   height: 1rem;
@@ -70,7 +67,7 @@ export const EventDot = styled.span`
   }
 
   ${({ theme }) => theme.media.sm} {
-    top: 0.5rem;
+    top: 0.1rem;
     left: 50%;
     margin-left: -0.5rem;
   }
@@ -165,13 +162,20 @@ export const Highlights = styled.ul`
   }
 `;
 
-export const DateLabel = styled.div.attrs({ className: "date" })`
-  grid-area: date;
-  text-align: left;
-  font-size: ${({ theme }) => theme.step.body};
-  font-weight: 300;
+// The date is a small uppercase label above the title, so the two never read as the same thing:
+// different size, case and weight.
+export const DateEyebrow = styled.div`
+  margin-bottom: -${({ theme }) => theme.space[2]};
+  color: ${({ theme }) => theme.color.textMuted};
+  font-size: ${({ theme }) => theme.step.caption};
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.5;
+  text-transform: uppercase;
   font-variant-numeric: tabular-nums;
-  color: ${({ theme }) => theme.color.text};
-  padding-inline: ${({ theme }) => theme.space[1]};
-  padding-top: ${({ theme }) => theme.space[1]};
+`;
+
+export const Title = styled(Typography)`
+  font-weight: 800;
+  line-height: 1.25;
 `;
