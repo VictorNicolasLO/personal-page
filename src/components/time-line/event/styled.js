@@ -1,4 +1,4 @@
-import styled from "styled-components";
+import styled, { css, keyframes } from "styled-components";
 import { pulse } from "../styled";
 import Typography from "../../typography";
 import { createAnimationScrolleableComponent, EASE_OUT_CIRC } from "../../animation";
@@ -145,7 +145,7 @@ export const Highlights = styled.ul`
   }
 
   /* The first line of every role is the one to read: larger, heavier, full contrast. */
-  li:first-child {
+  &:not([data-more]) li:first-child {
     padding: ${({ theme }) => theme.space[4]} ${({ theme }) => theme.space[3]};
     color: ${({ theme }) => theme.color.cardText};
     font-size: ${({ theme }) => theme.step.body};
@@ -159,6 +159,48 @@ export const Highlights = styled.ul`
       transform: translateY(-2px);
       box-shadow: 0 10px 18px rgba(3, 7, 18, 0.18), 0 2px 4px rgba(3, 7, 18, 0.1);
     }
+  }
+`;
+
+const rise = keyframes`
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+`;
+
+// The hidden lines open by animating the row height (0fr -> 1fr), then each card rises and fades in
+// one after another. Negative margins cancel the column gap while it is closed.
+export const Extra = styled.div`
+  display: grid;
+  grid-template-rows: ${({ $open }) => ($open ? "1fr" : "0fr")};
+  margin-top: ${({ $open, theme }) => ($open ? `-${theme.space[1]}` : "0")};
+  margin-bottom: ${({ $open, theme }) => ($open ? "0" : `-${theme.space[3]}`)};
+  visibility: ${({ $open }) => ($open ? "visible" : "hidden")};
+  transition: grid-template-rows 0.7s cubic-bezier(0, 1.02, 0.5, 1), margin 0.7s cubic-bezier(0, 1.02, 0.5, 1),
+    visibility 0s linear ${({ $open }) => ($open ? "0s" : "0.7s")};
+
+  > div {
+    min-height: 0;
+    overflow: hidden;
+    /* room for the cards' shadow and hover lift, which overflow:hidden would clip */
+    margin: -4px;
+    padding: 4px 4px 14px;
+  }
+
+  ${({ $open }) =>
+    $open &&
+    css`
+      li {
+        animation: ${rise} 0.8s cubic-bezier(0, 1.02, 0.5, 1) backwards;
+      }
+      li:nth-child(2) { animation-delay: 0.1s; }
+      li:nth-child(3) { animation-delay: 0.2s; }
+      li:nth-child(4) { animation-delay: 0.3s; }
+      li:nth-child(5) { animation-delay: 0.4s; }
+    `}
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    li { animation: none; }
   }
 `;
 

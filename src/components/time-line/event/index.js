@@ -1,5 +1,5 @@
 import React, { useId, useState } from "react";
-import { EventContainer, Info, Highlights, DateEyebrow, Title, EventDot, TechLine, MoreButton } from "./styled";
+import { EventContainer, Info, Highlights, DateEyebrow, Title, Extra, EventDot, TechLine, MoreButton } from "./styled";
 import { formatMonth } from "../../../content/experience";
 
 // Roles with more than three lines show two and tuck the rest behind a button.
@@ -10,8 +10,9 @@ function Event({ title, start, end, highlights, tech = [], latest }) {
   const [open, setOpen] = useState(false);
   const listId = useId();
   const collapsible = highlights.length > COLLAPSE_ABOVE;
-  const shown = collapsible && !open ? highlights.slice(0, COLLAPSED) : highlights;
-  const hidden = highlights.length - COLLAPSED;
+  const shown = collapsible ? highlights.slice(0, COLLAPSED) : highlights;
+  const extra = collapsible ? highlights.slice(COLLAPSED) : [];
+  const hidden = extra.length;
 
   return (
     <EventContainer as="li">
@@ -41,11 +42,22 @@ function Event({ title, start, end, highlights, tech = [], latest }) {
             ))}
           </TechLine>
         )}
-        <Highlights id={listId}>
+        <Highlights>
           {shown.map((line) => (
             <li key={line}>{line}</li>
           ))}
         </Highlights>
+        {collapsible && (
+          <Extra id={listId} $open={open} aria-hidden={!open}>
+            <div>
+              <Highlights data-more>
+                {extra.map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </Highlights>
+            </div>
+          </Extra>
+        )}
         {collapsible && (
           <MoreButton type="button" aria-expanded={open} aria-controls={listId} onClick={() => setOpen((v) => !v)}>
             {open ? "Show less" : `+${hidden} more`}
