@@ -76,21 +76,27 @@ export const EventDot = styled.span`
   }
 `;
 
-// Technology tags, repeating what the role's own lines already name.
-export const Chips = styled.ul`
-  display: flex;
-  flex-wrap: wrap;
-  gap: ${({ theme }) => theme.space[2]};
+// Technologies sit under the date, as a small caption away from the cards. It follows the date's
+// alignment (right on the left-hand column).
+export const TechLine = styled.span`
+  display: block;
+  margin-top: ${({ theme }) => theme.space[1]};
+  color: ${({ theme }) => theme.color.textMuted};
+  font-size: ${({ theme }) => theme.step.caption};
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.6;
+  text-transform: uppercase;
 
-  li {
-    padding: 0 ${({ theme }) => theme.space[3]};
-    border-radius: ${({ theme }) => theme.radius.pill};
-    background: ${({ theme }) => theme.color.text};
-    color: ${({ theme }) => theme.color.paper};
-    font-size: ${({ theme }) => theme.step.caption};
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    line-height: 1.7;
+  /* The dot belongs to the item before it, so a wrapped line never starts with one. */
+  span {
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  span:not(:last-child)::after {
+    content: "·";
+    margin: 0 0.6em;
   }
 `;
 

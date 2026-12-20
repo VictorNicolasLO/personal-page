@@ -1,5 +1,5 @@
 import React, { useId, useState } from "react";
-import { EventContainer, Info, Highlights, DateLabel, EventDot, Chips, MoreButton } from "./styled";
+import { EventContainer, Info, Highlights, DateLabel, EventDot, TechLine, MoreButton } from "./styled";
 import Typography from "../../typography";
 import { formatMonth } from "../../../content/experience";
 
@@ -28,13 +28,6 @@ function Event({ title, start, end, highlights, tech = [], latest }) {
         <Typography variant="h4" color="textMuted">
           {title}
         </Typography>
-        {tech.length > 0 && (
-          <Chips aria-label="Technologies">
-            {tech.map((name) => (
-              <li key={name}>{name}</li>
-            ))}
-          </Chips>
-        )}
         <Highlights id={listId}>
           {shown.map((line) => (
             <li key={line}>{line}</li>
@@ -53,6 +46,15 @@ function Event({ title, start, end, highlights, tech = [], latest }) {
         <time dateTime={start}>{formatMonth(start)}</time>
         {" - "}
         {end ? <time dateTime={end}>{formatMonth(end)}</time> : "Present"}
+        {tech.length > 0 && (
+          <TechLine aria-label={`Technologies: ${tech.join(", ")}`}>
+            {tech.map((name) => (
+              <React.Fragment key={name}>
+                <span aria-hidden="true">{name}</span>{" "}
+              </React.Fragment>
+            ))}
+          </TechLine>
+        )}
       </DateLabel>
     </EventContainer>
   );
