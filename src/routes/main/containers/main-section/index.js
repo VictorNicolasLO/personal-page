@@ -5,7 +5,7 @@ import Typography from "../../../../components/typography";
 import SocialediaButton from "../../../../components/social-media-button";
 import Button from "../../../../components/button";
 import { AnimationBottomToUp } from "../../../../components/animations";
-import { hasShell } from "../../../../utils/shell";
+import { heroElapsed } from "../../../../utils/shell";
 import placeholders from "../../../../assets/hero/placeholders.json";
 import { profile } from "../../../../content/profile";
 import linkedinLogo from "../../../../assets/images/linkedin-logo.png";
@@ -121,7 +121,7 @@ const Line = styled.div`
   transform-origin: center;
   opacity: 0;
   /* With the static first screen the line has been drawing since the page started. */
-  animation: ${showLine} 0.8s cubic-bezier(0.16, 1, 0.3, 1) ${hasShell ? 0.7 - performance.now() / 1000 : 0.7}s forwards;
+  animation: ${showLine} 0.8s cubic-bezier(0.16, 1, 0.3, 1) ${() => 0.7 - heroElapsed()}s forwards;
 `;
 
 // Extra room at the bottom so the scroll cue never touches the content or the next band's edge.
@@ -151,7 +151,7 @@ const ScrollCue = styled.a`
 function MainSection() {
   // With the static first screen the same animation has been playing since the page started;
   // starting these "late" by that long makes the hand-over continue the motion.
-  const [elapsed] = useState(() => (hasShell ? performance.now() / 1000 : 0));
+  const [elapsed] = useState(heroElapsed);
 
   return (
     <Hero id="top" $tone="dark">

@@ -22,7 +22,11 @@ const bg = (ext) => set("landscape", ext, [800, 1600]);
 const me = (ext) => set("profile", ext, [288, 576]);
 
 const font = file("nunito-latin-wght-normal.woff2");
+// The cascade waits for the font (or 1.5 s at most), so it is played on visible text instead of
+// running while the text is still hidden. React renders only after it has started (src/index.js).
+const go = `<script>window.__heroReady=new Promise(function(r){var d=0;function f(){if(d)return;d=1;window.__heroT=performance.now();document.documentElement.setAttribute("data-go","");r()}try{document.fonts.load('400 1em "Nunito Variable"').then(f,f)}catch(e){f()}setTimeout(f,1500)})</script>`;
 const preload = [
+  go,
   `<link rel="preload" as="font" type="font/woff2" href="${font}" crossorigin>`,
   `<link rel="preload" as="image" type="image/avif" imagesrcset="${bg("avif")}" imagesizes="100vw" fetchpriority="high">`,
   `<link rel="preload" as="image" type="image/avif" imagesrcset="${me("avif")}" imagesizes="200px">`,
@@ -49,8 +53,9 @@ const css = `
 #root[data-shell] .so img{width:100%;height:100%}
 @keyframes ru{from{opacity:0;transform:translateY(100px)}to{opacity:1;transform:translateY(0)}}
 @keyframes sl{from{opacity:0;transform:scaleX(0)}to{opacity:1;transform:scaleX(1)}}
-#root[data-shell] .a{animation:ru 1s cubic-bezier(0,1.02,.5,1) both}
-#root[data-shell] .ln{transform-origin:center;animation:sl .8s cubic-bezier(.16,1,.3,1) .7s both}
+#root[data-shell] .a{animation:ru 1s cubic-bezier(0,1.02,.5,1) both;animation-play-state:paused}
+#root[data-shell] .ln{transform-origin:center;animation:sl .8s cubic-bezier(.16,1,.3,1) .7s both;animation-play-state:paused}
+html[data-go] #root[data-shell] .a,html[data-go] #root[data-shell] .ln{animation-play-state:running}
 @media (prefers-reduced-motion:reduce){#root[data-shell] .a,#root[data-shell] .ln{animation:none}}
 #root[data-shell] .bt{display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;padding:1.5rem 3rem;border-radius:50px;background:#fff;color:#262626;box-shadow:0 3px 6px #00000029;font-size:clamp(1.15rem,1.05rem + .5vw,1.5rem);font-weight:400;letter-spacing:.16em;line-height:1.2;text-decoration:none}
 `.replace(/\n/g, "");

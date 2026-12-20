@@ -4,4 +4,8 @@ import { createRoot } from "react-dom/client";
 import "./fonts.css";
 import App from "./App";
 
-createRoot(document.getElementById("root")).render(<App />);
+const root = createRoot(document.getElementById("root"));
+const start = () => root.render(<App />);
+// With the static first screen, wait until its cascade has started so the hand-over continues it.
+if (window.__heroReady) window.__heroReady.then(start);
+else start();
