@@ -144,15 +144,6 @@ export const Highlights = styled.ul`
     transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
 
-  /* The first line of every role is the one to read: larger, heavier, full contrast. */
-  &:not([data-more]) li:first-child {
-    padding: ${({ theme }) => theme.space[4]} ${({ theme }) => theme.space[3]};
-    color: ${({ theme }) => theme.color.cardText};
-    font-size: ${({ theme }) => theme.step.body};
-    font-weight: 700;
-    line-height: 1.4;
-  }
-
   /* Quiet lift on hover; only where hover exists and motion is welcome. */
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     li:hover {
