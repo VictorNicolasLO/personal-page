@@ -55,6 +55,9 @@ const Root = styled.button`
 
 // Keeps the label's width while loading, so the button does not jump.
 const Label = styled.span`
+  display: inline-flex;
+  align-items: center;
+  gap: ${({ theme }) => theme.space[3]};
   visibility: ${({ $hidden }) => ($hidden ? "hidden" : "visible")};
 `;
 

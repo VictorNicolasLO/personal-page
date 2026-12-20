@@ -19,7 +19,7 @@ import D4 from "../../../../assets/skills/d4.webp";
 import Claude from "../../../../assets/images/ai/claude.svg";
 import Cursor from "../../../../assets/images/ai/cursor.svg";
 
-// Simple stand-in marks; swap the two SVGs in assets/images/ai for the official logos if you prefer.
+// Marks from Simple Icons (simpleicons.org), in the brands' own colours; trademarks of Anysphere and Anthropic.
 export const SkillsAI = [
   { src: Cursor, title: "Cursor" },
   { src: Claude, title: "Claude" },

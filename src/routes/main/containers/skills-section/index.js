@@ -25,15 +25,23 @@ const Tiles = styled.div`
   --gap: ${({ theme }) => theme.space[4]};
   --tile: min(9.375rem, calc((100cqw - 2 * var(--gap)) / 3));
   --cols-phone: ${({ $count }) => ($count % 3 === 1 ? 2 : 3)};
-  display: grid;
-  grid-template-columns: repeat(var(--cols-phone), var(--tile));
+  display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: var(--gap);
+  /* Wraps into rows of --cols-phone; a short last row stays centred instead of hugging the left. */
+  max-width: calc(var(--cols-phone) * var(--tile) + (var(--cols-phone) - 1) * var(--gap));
+  margin-inline: auto;
+
+  > * {
+    flex: none;
+    width: var(--tile);
+  }
 
   ${({ theme }) => theme.media.sm} {
     --gap: ${({ theme }) => theme.space[5]};
     --tile: min(9.375rem, calc((100cqw - 5 * var(--gap)) / 6));
-    grid-template-columns: repeat(${({ $count }) => $count}, var(--tile));
+    max-width: none;
   }
 `;
 
