@@ -1,6 +1,17 @@
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import styled, { keyframes } from "styled-components";
 import useIsIntersectingByObserver from "../../hooks/use-is-intersecting-by-observer";
+
+// Things that scroll into view together cascade: each one that starts within 200 ms of the previous
+// waits 0.12 s longer than it.
+let lastStart = 0;
+let streak = 0;
+const nextStagger = () => {
+  const now = performance.now();
+  streak = now - lastStart > 200 ? 0 : streak + 1;
+  lastStart = now;
+  return streak * 0.12;
+};
 
 const OBSERVER_OPTIONS = { threshold: 0.25 };
 const HOOK_OPTIONS = { keepTrue: true };
@@ -47,10 +58,12 @@ export const createAnimationScrolleableComponent = ({
   const AnimatedComponentWrapper = (props) => {
     const [element, setElement] = useState(null);
     const isIntersecting = useIsIntersectingByObserver(element, OBSERVER_OPTIONS, HOOK_OPTIONS);
+    const stagger = useMemo(() => (isIntersecting ? nextStagger() : 0), [isIntersecting]);
 
     return (
       <AnnimatedComponent
         {...props}
+        animationDelay={(props.animationDelay || 0) + stagger}
         enableAnimation={isIntersecting}
         ref={setElement}
       />
