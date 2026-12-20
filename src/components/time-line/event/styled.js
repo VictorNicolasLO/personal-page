@@ -1,6 +1,6 @@
 import styled from "styled-components";
 import { pulse } from "../styled";
-import { createAnimationScrolleableComponent, EASE_SCROLL } from "../../animation";
+import { createAnimationScrolleableComponent, EASE_OUT_CIRC } from "../../animation";
 
 // Mobile: date above the card. 40em+: two equal columns separated by a gutter that is centred on
 // the timeline line, so the card and the date are always the same distance from it.
@@ -30,8 +30,8 @@ const Base = styled.div`
 
 export const EventContainer = createAnimationScrolleableComponent({
   component: Base,
-  easing: EASE_SCROLL,
-  duration: 1.2,
+  easing: EASE_OUT_CIRC,
+  duration: 1,
   keyframes: `
   from{
     opacity:0;

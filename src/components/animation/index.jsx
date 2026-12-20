@@ -61,17 +61,14 @@ export const createAnimationScrolleableComponent = ({
 
 export const EASE_OUT_CIRC = "cubic-bezier(0,1.02,.5,1)";
 
-// Scroll reveals: a clear ease-out (fast start, long soft landing) over a longer time.
-export const EASE_SCROLL = "cubic-bezier(0.22, 1, 0.36, 1)";
-
 // Slides content up the first time it scrolls into view (used for section headings).
 export const ShowScrollable = createAnimationScrolleableComponent({
-  easing: EASE_SCROLL,
-  duration: 1.2,
+  easing: EASE_OUT_CIRC,
+  duration: 1,
   keyframes: `
   from{
     opacity:0;
-    transform:translateY(80px)
+    transform:translateY(100px)
   }
   to{
     opacity:1;
