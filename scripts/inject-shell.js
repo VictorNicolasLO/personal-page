@@ -21,7 +21,9 @@ const icon = (name) => `data:image/png;base64,${fs.readFileSync(path.join(__dirn
 const bg = (ext) => set("landscape", ext, [800, 1600]);
 const me = (ext) => set("profile", ext, [288, 576]);
 
+const font = file("nunito-latin-wght-normal.woff2");
 const preload = [
+  `<link rel="preload" as="font" type="font/woff2" href="${font}" crossorigin>`,
   `<link rel="preload" as="image" type="image/avif" imagesrcset="${bg("avif")}" imagesizes="100vw" fetchpriority="high">`,
   `<link rel="preload" as="image" type="image/avif" imagesrcset="${me("avif")}" imagesizes="200px">`,
 ].join("");

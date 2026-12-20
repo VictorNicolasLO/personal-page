@@ -24,14 +24,11 @@ function TimeLine({ events }) {
   return (
     <TimeLineContainer>
       <VerticalLine aria-hidden="true" />
-      <TopDot aria-hidden="true">
-        <i />
-        <i />
-      </TopDot>
+      <TopDot aria-hidden="true" />
       <BottomDot aria-hidden="true" />
       <EventList id={listId}>
-        {shown.map((item) => (
-          <Event {...item} key={item.id} />
+        {shown.map((item, index) => (
+          <Event {...item} latest={index === 0} key={item.id} />
         ))}
       </EventList>
       {collapsible && (

@@ -1,6 +1,6 @@
 import styled, { keyframes } from "styled-components";
 
-const pulse = keyframes`
+export const pulse = keyframes`
   0% { transform: scale(0.3); opacity: 0; }
   12% { opacity: 0.4; }
   100% { transform: scale(3.2); opacity: 0; }
@@ -34,9 +34,31 @@ export const Toggle = styled.div`
 `;
 
 export const EventList = styled.ol`
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: ${({ theme }) => theme.space[7]};
+
+  /* Phones: a slim line on the left; each role puts its dot on it. */
+  padding-left: ${({ theme }) => theme.space[6]};
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 0.5rem;
+    bottom: 0;
+    width: 2px;
+    background: ${({ theme }) => theme.color.line};
+  }
+
+  ${({ theme }) => theme.media.sm} {
+    padding-left: 0;
+
+    &::before {
+      display: none;
+    }
+  }
 
   ${({ theme }) => theme.media.sm} {
     gap: ${({ theme }) => theme.space[6]};
@@ -75,31 +97,8 @@ const Dot = styled.div`
   }
 `;
 
-// The top dot marks "now": a small filled centre and two soft glows that swell out of it,
-// half a loop apart so there is always one in motion (still for reduced motion).
 export const TopDot = styled(Dot)`
   top: 0;
-
-  &::before {
-    content: "";
-    position: absolute;
-    inset: calc(50% - 0.25rem);
-    z-index: 1;
-    border-radius: 50%;
-    background: ${({ theme }) => theme.color.text};
-  }
-
-  > i {
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: ${({ theme }) => theme.color.text};
-    animation: ${pulse} 2.4s ease-out infinite;
-  }
-
-  > i:nth-child(2) {
-    animation-delay: 1.2s;
-  }
 `;
 
 export const BottomDot = styled(Dot)`

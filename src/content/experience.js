@@ -1,7 +1,8 @@
-// Newest first. `start` / `end` are YYYY-MM; the wording is kept exactly as published.
+// Newest first. `tech` chips only repeat technologies named in that role's own highlights. `start` / `end` are YYYY-MM; the wording is kept exactly as published.
 export const experience = [
   {
     id: "lyft",
+    tech: ["Python", "DynamoDB"],
     start: "2022-10",
     end: "2025-02",
     title: "Software engineer at Lyft",
@@ -15,6 +16,7 @@ export const experience = [
   },
   {
     id: "gbm",
+    tech: ["AWS", "C#", "Node.js", "PostgreSQL", "SQL Server", "SQS & SNS"],
     start: "2022-01",
     end: "2022-10",
     title: "Software engineer at GBM",
@@ -26,6 +28,7 @@ export const experience = [
   },
   {
     id: "albo",
+    tech: ["Microservices", "Event-driven"],
     start: "2020-09",
     end: "2022-01",
     title: "Software engineer and Solutions architect at the fitech Albo",
@@ -37,6 +40,7 @@ export const experience = [
   },
   {
     id: "alio",
+    tech: ["React", "Domain-Driven Design"],
     start: "2020-03",
     end: "2020-09",
     title: "Full stack developer at Alio IT solutions",
@@ -48,6 +52,7 @@ export const experience = [
   },
   {
     id: "government",
+    tech: ["React", "GraphQL", "MongoDB", "MobX", "Redux", "Bit.dev"],
     start: "2018-12",
     end: "2019-09",
     title: "Full stack developer at the government innovation department",
@@ -60,6 +65,7 @@ export const experience = [
   },
   {
     id: "financial",
+    tech: ["React", "NestJS", "Express", "Spring", "Docker", "MongoDB"],
     start: "2018-07",
     end: "2019-02",
     title: "Full stack developer at a financial findustry company",
@@ -72,6 +78,7 @@ export const experience = [
   },
   {
     id: "software-company",
+    tech: ["Angular", "Express", "Django", "Rails", "AWS", "MongoDB"],
     start: "2017-05",
     end: "2018-07",
     title: "Full stack developer at a software company.",

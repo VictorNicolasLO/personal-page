@@ -1,13 +1,15 @@
 import styled from "styled-components";
+import { pulse } from "../styled";
 import { createAnimationScrolleableComponent, EASE_OUT_CIRC } from "../../animation";
 
 // Mobile: date above the card. 40em+: two equal columns separated by a gutter that is centred on
 // the timeline line, so the card and the date are always the same distance from it.
 const Base = styled.div`
   display: grid;
+  position: relative;
   grid-template-areas: "date" "info";
   row-gap: ${({ theme }) => theme.space[3]};
-  align-items: center;
+  align-items: start;
 
   ${({ theme }) => theme.media.sm} {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -42,6 +44,77 @@ export const EventContainer = createAnimationScrolleableComponent({
   `,
 });
 
+// A small dot on the line for every role: filled with a soft glow for the newest, hollow for the
+// rest. Phones: on the left-hand line. 40em+: on the centre line, level with the title.
+export const EventDot = styled.span`
+  position: absolute;
+  z-index: 1;
+  top: 0.3rem;
+  left: calc(${({ theme }) => theme.space[6]} * -1);
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: ${({ $latest, theme }) => ($latest ? theme.color.text : theme.color.paper)};
+  border: 3px solid ${({ theme }) => theme.color.text};
+
+  > i {
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    background: ${({ theme }) => theme.color.text};
+    animation: ${pulse} 2.4s ease-out infinite;
+  }
+
+  > i:nth-child(2) {
+    animation-delay: 1.2s;
+  }
+
+  ${({ theme }) => theme.media.sm} {
+    top: 0.5rem;
+    left: 50%;
+    margin-left: -0.5rem;
+  }
+`;
+
+// Technology tags, repeating what the role's own lines already name.
+export const Chips = styled.ul`
+  display: flex;
+  flex-wrap: wrap;
+  gap: ${({ theme }) => theme.space[2]};
+
+  li {
+    padding: 0 ${({ theme }) => theme.space[3]};
+    border-radius: ${({ theme }) => theme.radius.pill};
+    background: ${({ theme }) => theme.color.text};
+    color: ${({ theme }) => theme.color.paper};
+    font-size: ${({ theme }) => theme.step.caption};
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    line-height: 1.7;
+  }
+`;
+
+export const MoreButton = styled.button`
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: ${({ theme }) => theme.space[2]};
+  padding: ${({ theme }) => `${theme.space[2]} ${theme.space[4]}`};
+  border: 2px solid ${({ theme }) => theme.color.text};
+  border-radius: ${({ theme }) => theme.radius.pill};
+  background: transparent;
+  color: ${({ theme }) => theme.color.text};
+  font-size: ${({ theme }) => theme.step.caption};
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+
+  &:hover {
+    background: ${({ theme }) => theme.color.text};
+    color: ${({ theme }) => theme.color.paper};
+  }
+`;
+
 export const Info = styled.div`
   grid-area: info;
   display: flex;
@@ -62,10 +135,19 @@ export const Highlights = styled.ul`
     background: ${({ theme }) => theme.color.card};
     border-radius: ${({ theme }) => theme.radius.sm};
     box-shadow: ${({ theme }) => theme.shadow.card};
-    color: ${({ theme }) => theme.color.cardText};
+    color: ${({ theme }) => theme.color.textMuted};
     font-size: ${({ theme }) => theme.step.caption};
     line-height: 1.5;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  /* The first line of every role is the one to read: larger, heavier, full contrast. */
+  li:first-child {
+    padding: ${({ theme }) => theme.space[4]} ${({ theme }) => theme.space[3]};
+    color: ${({ theme }) => theme.color.cardText};
+    font-size: ${({ theme }) => theme.step.body};
+    font-weight: 700;
+    line-height: 1.4;
   }
 
   /* Quiet lift on hover; only where hover exists and motion is welcome. */
@@ -85,4 +167,5 @@ export const DateLabel = styled.div.attrs({ className: "date" })`
   font-variant-numeric: tabular-nums;
   color: ${({ theme }) => theme.color.text};
   padding-inline: ${({ theme }) => theme.space[1]};
+  padding-top: ${({ theme }) => theme.space[1]};
 `;
