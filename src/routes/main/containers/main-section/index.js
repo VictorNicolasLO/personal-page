@@ -29,7 +29,7 @@ const nudge = keyframes`
 `;
 
 const EASE_OUT_CIRC = "cubic-bezier(0,1.02,.5,1)";
-const ANIMATION_TIME = 0.9;
+const ANIMATION_TIME = 1;
 const DELAY_FACTOR = 0.1;
 
 const showLine = keyframes`

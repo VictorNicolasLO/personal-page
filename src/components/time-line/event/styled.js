@@ -31,7 +31,7 @@ const Base = styled.div`
 export const EventContainer = createAnimationScrolleableComponent({
   component: Base,
   easing: EASE_SCROLL,
-  duration: 1.1,
+  duration: 1.2,
   keyframes: `
   from{
     opacity:0;

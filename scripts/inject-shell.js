@@ -49,7 +49,7 @@ const css = `
 #root[data-shell] .so img{width:100%;height:100%}
 @keyframes ru{from{opacity:0;transform:translateY(100px)}to{opacity:1;transform:translateY(0)}}
 @keyframes sl{from{opacity:0;transform:scaleX(0)}to{opacity:1;transform:scaleX(1)}}
-#root[data-shell] .a{animation:ru .9s cubic-bezier(0,1.02,.5,1) both}
+#root[data-shell] .a{animation:ru 1s cubic-bezier(0,1.02,.5,1) both}
 #root[data-shell] .ln{transform-origin:center;animation:sl .8s cubic-bezier(.16,1,.3,1) .7s both}
 @media (prefers-reduced-motion:reduce){#root[data-shell] .a,#root[data-shell] .ln{animation:none}}
 #root[data-shell] .bt{display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;padding:1.5rem 3rem;border-radius:50px;background:#fff;color:#262626;box-shadow:0 3px 6px #00000029;font-size:clamp(1.15rem,1.05rem + .5vw,1.5rem);font-weight:400;letter-spacing:.16em;line-height:1.2;text-decoration:none}
