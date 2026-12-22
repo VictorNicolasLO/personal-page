@@ -65,7 +65,7 @@ const shell = `<style>body{margin:0;background:#262626}${css}</style>
 <div class="c"><div class="g"><picture class="pt a" style="animation-delay:0s"><source type="image/avif" srcset="${me("avif")}" sizes="200px"><source type="image/webp" srcset="${me("webp")}" sizes="200px"><img src="${file("profile-576.jpg")}" srcset="${me("jpg")}" sizes="200px" alt="Portrait of Víctor Nicolás" width="288" height="288"></picture>
 <div class="t"><h1 class="a" style="animation-delay:.1s">Víctor Nicolás</h1><div class="ln"></div><p class="r a" style="animation-delay:.2s">Software Engineer</p><ul class="tg a" style="animation-delay:.25s"><li>Event-driven architectures</li><li>Microservices</li><li>Scalable systems</li></ul></div>
 <div class="so a" style="animation-delay:.3s"><span>${mark(social.github)}</span><span>${mark(social.linkedin)}</span></div></div>
-<a class="bt a" style="animation-delay:.4s" href="#contact">Let's talk!</a></div></div>`;
+<a class="bt a" style="animation-delay:.4s" href="#contact">Contact me</a></div></div>`;
 
 const indexPath = path.join(build, "index.html");
 let html = fs.readFileSync(indexPath, "utf8");

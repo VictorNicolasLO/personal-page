@@ -221,7 +221,7 @@ function MainSection() {
           </Stack>
 
           <AnimationBottomToUp animationEasing={EASE_OUT_CIRC} time={ANIMATION_TIME} delay={DELAY_FACTOR * 4 - elapsed}>
-            <Button as="a" href="#contact" label="Let's talk!" size="large" color="primary" />
+            <Button as="a" href="#contact" label="Contact me" size="large" color="primary" />
           </AnimationBottomToUp>
         </Stack>
       </Content>
