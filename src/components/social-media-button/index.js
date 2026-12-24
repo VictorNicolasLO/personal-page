@@ -10,9 +10,6 @@ const Link = styled.a`
   width: 3.125rem;
   height: 3.125rem;
   color: #fff;
-  transition: transform 0.25s cubic-bezier(0, 1.02, 0.5, 1), opacity 0.2s;
-
-  &:hover { transform: translateY(-3px) scale(1.1); }
   svg { width: 68%; height: 68%; fill: currentColor; }
 `;
 
